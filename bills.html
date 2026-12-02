@@ -451,7 +451,14 @@ chamberFilter.addEventListener("change", displayBills);
     count.textContent = "Total bill records: " + bills.length;
 
     search.addEventListener("input", displayBills);
-    displayBills();
+
+document.getElementById("statusFilter")
+  .addEventListener("change", displayBills);
+
+document.getElementById("chamberFilter")
+  .addEventListener("change", displayBills);
+
+displayBills();
 
   } catch (error) {
     status.textContent = "Unable to load legislative data.";
