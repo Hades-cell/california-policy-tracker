@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bill Details | California Policy Tracker</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #17243a;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      background: #172b4d;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .panel {
+      background: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+
+    .detail {
+      padding: 12px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .label {
+      font-weight: bold;
+    }
+
+    a {
+      color: #2455a4;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>California Policy Tracker</h1>
+  <p>Legislative Bill Details</p>
+</header>
+
+<main class="panel">
+  <a href="bills.html">← Back to Bill Tracker</a>
+
+  <div id="billDetails">
+    <p>Loading bill information...</p>
+  </div>
+</main>
+
+<script>
+async function loadBill() {
+  const container = document.getElementById("billDetails");
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const billId = params.get("id");
+
+    if (!billId) {
+      throw new Error("No bill ID was provided.");
+    }
+
+    const response = await fetch("./data/bills.json");
+
+    if (!response.ok) {
+      throw new Error("Unable to load bill database.");
+    }
+
+    const data = await response.json();
+
+    const bill = data.bills.find(
+      item => String(item.bill_id) === billId
+    );
+
+    if (!bill) {
+      throw new Error("Bill not found.");
+    }
+
+    const heading = document.createElement("h2");
+    heading.textContent =
+      (bill.bill_number || "Bill") + " — " +
+      (bill.title || "Title unavailable");
+
+    container.innerHTML = "";
+    container.appendChild(heading);
+
+    const details = [
+      ["Author", bill.sponsor_name],
+      ["Status", bill.status],
+      ["Suggested Policy Topic", classifyTopic(bill)],
+      ["Introduction Date", bill.date],
+      ["Last Action", bill.last_action],
+      ["Last Action Date", bill.last_action_date],
+      ["Committee", bill.current_committee],
+      ["Chamber", bill.origin_chamber]
+    ];
+
+    details.forEach(([label, value]) => {
+      if (value) {
+        const row = document.createElement("div");
+        row.className = "detail";
+
+        const name = document.createElement("span");
+        name.className = "label";
+        name.textContent = label + ": ";
+
+        const content = document.createElement("span");
+        content.textContent = value;
+
+        row.append(name, content);
+        container.appendChild(row);
+      }
+    });
+
+    if (bill.url) {
+      const link = document.createElement("a");
+      link.href = bill.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View Official Legislative Record";
+      container.appendChild(document.createElement("br"));
+      container.appendChild(link);
+    }
+
+  } catch (error) {
+    container.textContent = error.message;
+  }
+}
+
+function classifyTopic(bill) {
+  const text = (
+    (bill.title || "") + " " +
+    (bill.last_action || "")
+  ).toLowerCase();
+
+  const topics = [
+    ["Education", ["school", "education", "teacher", "student", "college", "university"]],
+    ["Economy & Taxes", ["tax", "business", "employment", "wage", "economic", "income"]],
+    ["Housing", ["housing", "home", "rent", "landlord", "tenant", "residential"]],
+    ["Public Safety", ["police", "crime", "criminal", "firearm", "emergency"]],
+    ["Environment", ["climate", "environment", "water", "energy", "pollution", "wildlife"]],
+    ["Government Reform", ["election", "voting", "transparency", "government", "ethics", "campaign"]]
+  ];
+
+  for (const [name, words] of topics) {
+    if (words.some(word => text.includes(word))) {
+      return name;
+    }
+  }
+
+  return "Other";
+}
+
+loadBill();
+</script>
+
+</body>
+</html>
