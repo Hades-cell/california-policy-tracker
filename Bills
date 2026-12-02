@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legislation | California Policy Tracker</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #1d2939;
+}
+header {
+  background: #142d4e;
+  color: white;
+  padding: 22px 6%;
+}
+.brand { font-size: 20px; font-weight: bold; }
+header p { color: #d3dfed; font-size: 13px; }
+nav {
+  background: white;
+  padding: 16px 6%;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+nav a { color: #18395e; text-decoration: none; font-weight: bold; }
+main { padding: 30px 6%; max-width: 1100px; margin: auto; }
+h1 { color: #142d4e; }
+.intro { line-height: 1.7; color: #526174; }
+.panel {
+  background: white;
+  border: 1px solid #e0e5eb;
+  border-radius: 10px;
+  padding: 22px;
+  margin: 20px 0;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #b9c4d0;
+  border-radius: 6px;
+  font-size: 16px;
+  margin: 10px 0;
+}
+button {
+  background: #18395e;
+  color: white;
+  border: 0;
+  padding: 13px 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
+}
+a.link {
+  display: block;
+  color: #245a91;
+  font-weight: bold;
+  margin-top: 12px;
+}
+.small { font-size: 13px; color: #687789; }
+footer {
+  background: #142d4e;
+  color: white;
+  padding: 25px 6%;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">CALIFORNIA POLICY TRACKER</div>
+  <p>Transparency. Accountability. Understanding.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="bills.html">Legislation</a>
+  <a href="index.html#orders">Executive Orders</a>
+  <a href="index.html#about">About</a>
+</nav>
+
+<main>
+  <h1>California Legislation Tracker</h1>
+
+  <p class="intro">
+    Follow legislation introduced in the California
+    State Assembly and State Senate. Explore bill
+    histories, authors, amendments, votes and status.
+  </p>
+
+  <section class="panel">
+    <h2>Find California Legislation</h2>
+    <p>Search the official California Legislative Information database.</p>
+
+    <input
+      id="billSearch"
+      type="text"
+      placeholder="Example: AB 1 or SB 100"
+      aria-label="Bill number"
+    >
+
+    <button onclick="searchBill()">Find a Bill</button>
+
+    <p class="small">
+      Searches currently direct you to the official
+      government database.
+    </p>
+  </section>
+
+  <h2>Explore Legislation</h2>
+
+  <div class="links">
+    <section class="panel">
+      <h3>Assembly Bills (AB)</h3>
+      <p>Legislation introduced in the California Assembly.</p>
+      <a class="link"
+      href="https://leginfo.legislature.ca.gov/">
+      Browse Assembly Bills →
+      </a>
+    </section>
+
+    <section class="panel">
+      <h3>Senate Bills (SB)</h3>
+      <p>Legislation introduced in the California Senate.</p>
+      <a class="link"
+      href="https://leginfo.legislature.ca.gov/">
+      Browse Senate Bills →
+      </a>
+    </section>
+
+    <section class="panel">
+      <h3>Legislative History</h3>
+      <p>Review the actions and progress of legislation.</p>
+      <a class="link"
+      href="https://leginfo.legislature.ca.gov/">
+      View Legislative Records →
+      </a>
+    </section>
+
+    <section class="panel">
+      <h3>Voting Records</h3>
+      <p>Explore recorded legislative votes.</p>
+      <a class="link"
+      href="https://leginfo.legislature.ca.gov/">
+      View Official Records →
+      </a>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>About Our Legislative Data</h2>
+    <p>
+      California Policy Tracker uses official California
+      government publications as its primary information
+      sources. Our goal is to provide understandable,
+      accessible and nonpartisan legislative information.
+    </p>
+    <p class="small">
+      Our independent database is under development.
+      Verify current bill information with official
+      government records.
+    </p>
+    <a class="link"
+    href="https://leginfo.legislature.ca.gov/">
+    California Legislative Information →
+    </a>
+  </section>
+</main>
+
+<footer>
+  California Policy Tracker<br><br>
+  Independent, nonpartisan civic information project.<br>
+  Not affiliated with the State of California.
+</footer>
+
+<script>
+function searchBill() {
+  const bill = document.getElementById("billSearch")
+    .value.trim();
+
+  if (!bill) {
+    alert("Please enter a bill number.");
+    return;
+  }
+
+  if (!/^(AB|SB)\s*\d+$/i.test(bill)) {
+    alert("Enter a bill number such as AB 1 or SB 100.");
+    return;
+  }
+
+  window.open(
+    "https://leginfo.legislature.ca.gov/",
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
