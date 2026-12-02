@@ -419,7 +419,9 @@ const chamberValue =
 
 const topicValue =
   document.getElementById("topicFilter").value;
-    
+
+    const sortValue =
+  document.getElementById("sortFilter").value;
 
 const filtered = bills.filter(bill => {
   const searchMatch = [
@@ -448,7 +450,26 @@ const filtered = bills.filter(bill => {
          topicMatch;
 });
 
-
+if (sortValue === "newest") {
+  filtered.sort((a, b) =>
+    new Date(b.last_action_date || 0) -
+    new Date(a.last_action_date || 0)
+  );
+} else if (sortValue === "oldest") {
+  filtered.sort((a, b) =>
+    new Date(a.last_action_date || 0) -
+    new Date(b.last_action_date || 0)
+  );
+} else if (sortValue === "number") {
+  filtered.sort((a, b) =>
+    (a.bill_number || "").localeCompare(
+      b.bill_number || "",
+      undefined,
+      { numeric: true }
+    )
+  );
+}
+    
     count.textContent =
   "Showing " + filtered.length +
   " of " + bills.length + " bills";
