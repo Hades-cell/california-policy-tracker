@@ -371,7 +371,10 @@ const filtered = bills.filter(bill => {
 
   return searchMatch && statusMatch && chamberMatch;
 });
-   
+
+    count.textContent =
+  "Showing " + filtered.length +
+  " of " + bills.length + " bills";
 filtered.forEach(bill => {
   const card = document.createElement("div");
   card.className = "bill-card";
