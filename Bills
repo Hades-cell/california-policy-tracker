@@ -186,22 +186,28 @@ footer {
 <script>
 function searchBill() {
   const bill = document.getElementById("billSearch")
-    .value.trim();
+    .value.trim().toUpperCase();
 
-  if (!bill) {
-    alert("Please enter a bill number.");
-    return;
-  }
+  const match = bill.match(/^(AB|SB)\s*(\d{1,4})$/);
 
-  if (!/^(AB|SB)\s*\d+$/i.test(bill)) {
+  if (!match) {
     alert("Enter a bill number such as AB 1 or SB 100.");
     return;
   }
 
-  window.open(
-    "https://leginfo.legislature.ca.gov/",
-    "_blank"
-  );
+  const chamber = match[1];
+  const number = match[2];
+
+  // California 2025-2026 legislative session
+  const session = "20252026";
+
+  const billId = session + "0" + chamber + number;
+
+  const officialURL =
+    "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id="
+    + billId;
+
+  window.location.href = officialURL;
 }
 </script>
 
