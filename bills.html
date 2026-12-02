@@ -198,7 +198,14 @@ footer {
     Direct topic filtering is coming soon.
   </p>
 </section>
-  
+
+<section class="panel">
+  <h2>California Bill Tracker</h2>
+  <p id="dataStatus">Loading legislative data...</p>
+  <p id="billCount">Checking bill records...</p>
+  <div id="billList"></div>
+</section>
+ 
   <h2>Explore Legislation</h2>
 
   <div class="links">
@@ -290,6 +297,40 @@ function searchBill() {
 
   window.open(officialURL, "_blank");
 }
+</script>
+
+  
+<script>
+async function loadBillData() {
+  const status = document.getElementById("dataStatus");
+  const count = document.getElementById("billCount");
+  const list = document.getElementById("billList");
+
+  try {
+    const response = await fetch("./data/bills.json");
+
+    if (!response.ok) {
+      throw new Error("Could not find bills.json");
+    }
+
+    const data = await response.json();
+
+    status.textContent = "Legislative data connected successfully.";
+    count.textContent =
+      "Total bill records: " + data.bills.length;
+
+    if (data.bills.length === 0) {
+      list.textContent =
+        "No bill records have been imported yet. Check back as the tracker develops.";
+    }
+
+  } catch (error) {
+    status.textContent = "Unable to load legislative data.";
+    count.textContent = error.message;
+  }
+}
+
+loadBillData();
 </script>
 
 </body>
