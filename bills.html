@@ -488,7 +488,14 @@ const details = [
     link.textContent = "View official bill →";
     card.appendChild(link);
   }
+const detailLink = document.createElement("a");
+detailLink.href = "bill.html?id=" + encodeURIComponent(bill.bill_id);
+detailLink.textContent = "View bill details";
+detailLink.style.display = "inline-block";
+detailLink.style.marginTop = "10px";
 
+card.appendChild(detailLink);
+      
   list.appendChild(card);
 });
     
