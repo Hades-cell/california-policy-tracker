@@ -98,10 +98,35 @@ footer {
     histories, authors, amendments, votes and status.
   </p>
 
-  <section class="panel">
-    <h2>Find California Legislation</h2>
-    <p>Search the official California Legislative Information database.</p>
 
+<section class="panel">
+  <h2>Find California Legislation</h2>
+
+  <p>Choose a legislative session:</p>
+
+  <select id="sessionSelect"
+    style="width:100%;padding:13px;margin:8px 0;">
+    <option value="20252026">2025–2026</option>
+    <option value="20232024">2023–2024</option>
+    <option value="20212022">2021–2022</option>
+  </select>
+
+  <p>Enter a bill number:</p>
+
+  <input
+    id="billSearch"
+    type="text"
+    placeholder="Example: AB 1 or SB 100"
+    aria-label="Bill number"
+  >
+
+  <button onclick="searchBill()">Find a Bill</button>
+
+  <p class="small">
+    Bill records are retrieved from California Legislative Information.
+  </p>
+</section>
+  
     <input
       id="billSearch"
       type="text"
@@ -188,6 +213,8 @@ function searchBill() {
   const bill = document.getElementById("billSearch")
     .value.trim().toUpperCase();
 
+  const session = document.getElementById("sessionSelect").value;
+
   const match = bill.match(/^(AB|SB)\s*(\d{1,4})$/);
 
   if (!match) {
@@ -198,16 +225,13 @@ function searchBill() {
   const chamber = match[1];
   const number = match[2];
 
-  // California 2025-2026 legislative session
-  const session = "20252026";
-
   const billId = session + "0" + chamber + number;
 
   const officialURL =
-    "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id="
+    "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id="
     + billId;
 
-  window.location.href = officialURL;
+  window.open(officialURL, "_blank");
 }
 </script>
 
