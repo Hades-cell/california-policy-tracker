@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A nonpartisan platform tracking California legislation and executive orders.">
+  <title>California Policy Tracker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #1d2939;
+      background: #f4f6f9;
+    }
+    header {
+      background: #142d4e;
+      color: white;
+      padding: 22px 7%;
+    }
+    .brand { font-size: 21px; font-weight: bold; }
+    .tagline { color: #d3dfed; margin-top: 6px; }
+    nav {
+      background: #fff;
+      padding: 15px 7%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+    nav a {
+      color: #18395e;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .hero {
+      background: #e7edf5;
+      padding: 55px 7%;
+    }
+    .hero h1 { font-size: 34px; margin: 0 0 14px; }
+    .hero p { max-width: 650px; line-height: 1.7; }
+    .container { padding: 30px 7%; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #e0e5eb;
+      border-radius: 9px;
+      padding: 22px;
+    }
+    .card h3 { color: #18395e; }
+    .card a { color: #245a91; }
+    .notice {
+      background: white;
+      padding: 18px;
+      border-left: 4px solid #c39b42;
+      margin-top: 25px;
+    }
+    footer {
+      background: #142d4e;
+      color: white;
+      padding: 25px 7%;
+      margin-top: 35px;
+      font-size: 13px;
+    }
+    @media(max-width: 480px) {
+      .hero h1 { font-size: 28px; }
+      nav { gap: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">CALIFORNIA POLICY TRACKER</div>
+  <div class="tagline">Transparency. Accountability. Understanding.</div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="#bills">Legislation</a>
+  <a href="#orders">Executive Orders</a>
+  <a href="#about">About</a>
+</nav>
+
+<section class="hero">
+  <h1>Understand California Government.</h1>
+  <p>
+    Follow California legislation, monitor executive orders,
+    and understand the government decisions shaping our state.
+    Public information. Nonpartisan reporting. Greater transparency.
+  </p>
+</section>
+
+<main class="container">
+  <h2>Explore Government Activity</h2>
+
+  <div class="cards">
+    <section class="card" id="bills">
+      <h3>Legislation Tracker</h3>
+      <p>Explore California Assembly and Senate bills,
+      their progress, authors, votes, and official documents.</p>
+      <a href="https://leginfo.legislature.ca.gov/">
+        Official Legislative Database →
+      </a>
+    </section>
+
+    <section class="card" id="orders">
+      <h3>Executive Orders</h3>
+      <p>Monitor executive orders issued by California's Governor
+      and explore their official documents.</p>
+      <a href="https://www.gov.ca.gov/category/executive-orders/">
+        Official Executive Orders →
+      </a>
+    </section>
+
+    <section class="card" id="about">
+      <h3>About This Project</h3>
+      <p>California Policy Tracker is an independent,
+      nonpartisan civic information project.</p>
+      <p>Our goal is to make government information easier
+      for everyone to understand.</p>
+    </section>
+  </div>
+
+  <div class="notice">
+    <strong>Data transparency</strong>
+    <p>This website is under development. Always consult
+    official government sources for the latest information.</p>
+  </div>
+</main>
+
+<footer>
+  California Policy Tracker<br><br>
+  An independent, nonpartisan civic information project.<br>
+  Not affiliated with the State of California.
+</footer>
+
+</body>
+</html>
