@@ -375,7 +375,10 @@ const filtered = bills.filter(bill => {
     count.textContent =
   "Showing " + filtered.length +
   " of " + bills.length + " bills";
-filtered.forEach(bill => {
+  
+    list.innerHTML = "";
+
+    filtered.forEach(bill => {
   const card = document.createElement("div");
   card.className = "bill-card";
 
