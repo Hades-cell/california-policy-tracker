@@ -230,7 +230,20 @@ footer {
 <select id="chamberFilter">
   <option value="">All chambers</option>
 </select>
- 
+
+
+<select id="topicFilter">
+  <option value="">All policy topics</option>
+  <option value="Education">Education</option>
+  <option value="Economy & Taxes">Economy & Taxes</option>
+  <option value="Housing">Housing</option>
+  <option value="Public Safety">Public Safety</option>
+  <option value="Environment">Environment</option>
+  <option value="Government Reform">Government Reform</option>
+  <option value="Other">Other / Unclassified</option>
+</select>
+
+  
   <<input
   type="text"
   id="trackerSearch"
@@ -344,6 +357,50 @@ async function loadBillData() {
 
   let bills = [];
 
+
+function classifyTopic(bill) {
+  const text = (
+    (bill.title || "") + " " +
+    (bill.last_action || "")
+  ).toLowerCase();
+
+  const topics = [
+    {
+      name: "Education",
+      words: ["school", "education", "teacher", "student", "college", "university"]
+    },
+    {
+      name: "Economy & Taxes",
+      words: ["tax", "business", "employment", "wage", "economic", "income"]
+    },
+    {
+      name: "Housing",
+      words: ["housing", "home", "rent", "landlord", "tenant", "residential"]
+    },
+    {
+      name: "Public Safety",
+      words: ["police", "crime", "criminal", "firearm", "fire safety", "emergency"]
+    },
+    {
+      name: "Environment",
+      words: ["climate", "environment", "water", "energy", "pollution", "wildlife"]
+    },
+    {
+      name: "Government Reform",
+      words: ["election", "voting", "transparency", "government", "ethics", "campaign"]
+    }
+  ];
+
+  for (const topic of topics) {
+    if (topic.words.some(word => text.includes(word))) {
+      return topic.name;
+    }
+  }
+
+  return "Other";
+}
+
+  
   function displayBills() {
     const query = search.value.trim().toLowerCase();
 
@@ -354,6 +411,9 @@ const statusValue =
 const chamberValue =
   document.getElementById("chamberFilter").value;
 
+const topicValue =
+  document.getElementById("topicFilter").value;
+    
 const filtered = bills.filter(bill => {
   const searchMatch = [
     bill.bill_number,
@@ -369,7 +429,10 @@ const filtered = bills.filter(bill => {
   const chamberMatch =
     !chamberValue || bill.origin_chamber === chamberValue;
 
-  return searchMatch && statusMatch && chamberMatch;
+ return searchMatch &&
+       statusMatch &&
+       chamberMatch &&
+       topicMatch;
 });
 
     count.textContent =
@@ -453,6 +516,9 @@ const chamberFilter = document.getElementById("chamberFilter");
 
 statusFilter.addEventListener("change", displayBills);
 chamberFilter.addEventListener("change", displayBills);
+
+document.getElementById("topicFilter")
+  .addEventListener("change", displayBills);
     
     status.textContent = "Legislative data connected successfully.";
     count.textContent = "Total bill records: " + bills.length;
