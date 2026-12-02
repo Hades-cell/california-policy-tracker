@@ -363,7 +363,8 @@ const filtered = bills.filter(bill => {
   ].join(" ").toLowerCase().includes(query);
 
   const statusMatch =
-    !statusValue || bill.status === statusValue;
+  !statusValue ||
+  bill.status.trim().toLowerCase() === statusValue.trim().toLowerCase();
 
   const chamberMatch =
     !chamberValue || bill.origin_chamber === chamberValue;
