@@ -346,25 +346,30 @@ async function loadBillData() {
   function displayBills() {
     const query = search.value.trim().toLowerCase();
 
-    const filtered = bills.filter(bill =>
-      [
-        bill.bill_number,
-        bill.title,
-        bill.sponsor_name,
-        bill.status
-      ].join(" ").toLowerCase().includes(query)
-    );
-
-    list.innerHTML = "";
-
-    if (filtered.length === 0) {
-      list.textContent = bills.length
-        ? "No matching bills found."
-        : "No bill records have been imported yet.";
-      return;
-    }
-
     
+const statusValue =
+  document.getElementById("statusFilter").value;
+
+const chamberValue =
+  document.getElementById("chamberFilter").value;
+
+const filtered = bills.filter(bill => {
+  const searchMatch = [
+    bill.bill_number,
+    bill.title,
+    bill.sponsor_name,
+    bill.status
+  ].join(" ").toLowerCase().includes(query);
+
+  const statusMatch =
+    !statusValue || bill.status === statusValue;
+
+  const chamberMatch =
+    !chamberValue || bill.origin_chamber === chamberValue;
+
+  return searchMatch && statusMatch && chamberMatch;
+});
+   
 filtered.forEach(bill => {
   const card = document.createElement("div");
   card.className = "bill-card";
@@ -417,6 +422,30 @@ filtered.forEach(bill => {
     const data = await response.json();
     bills = data.bills || [];
 
+const statusFilter = document.getElementById("statusFilter");
+const chamberFilter = document.getElementById("chamberFilter");
+
+[...new Set(bills.map(b => b.status).filter(Boolean))]
+  .sort()
+  .forEach(status => {
+    const option = document.createElement("option");
+    option.value = status;
+    option.textContent = status;
+    statusFilter.appendChild(option);
+  });
+
+[...new Set(bills.map(b => b.origin_chamber).filter(Boolean))]
+  .sort()
+  .forEach(chamber => {
+    const option = document.createElement("option");
+    option.value = chamber;
+    option.textContent = chamber;
+    chamberFilter.appendChild(option);
+  });
+
+statusFilter.addEventListener("change", displayBills);
+chamberFilter.addEventListener("change", displayBills);
+    
     status.textContent = "Legislative data connected successfully.";
     count.textContent = "Total bill records: " + bills.length;
 
