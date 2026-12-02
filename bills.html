@@ -414,6 +414,7 @@ const chamberValue =
 const topicValue =
   document.getElementById("topicFilter").value;
     
+
 const filtered = bills.filter(bill => {
   const searchMatch = [
     bill.bill_number,
@@ -423,17 +424,24 @@ const filtered = bills.filter(bill => {
   ].join(" ").toLowerCase().includes(query);
 
   const statusMatch =
-  !statusValue ||
-  bill.status.trim().toLowerCase() === statusValue.trim().toLowerCase();
+    !statusValue ||
+    (bill.status || "").trim().toLowerCase() ===
+    statusValue.trim().toLowerCase();
 
   const chamberMatch =
-    !chamberValue || bill.origin_chamber === chamberValue;
+    !chamberValue ||
+    bill.origin_chamber === chamberValue;
 
- return searchMatch &&
-       statusMatch &&
-       chamberMatch &&
-       topicMatch;
+  const topicMatch =
+    !topicValue ||
+    classifyTopic(bill) === topicValue;
+
+  return searchMatch &&
+         statusMatch &&
+         chamberMatch &&
+         topicMatch;
 });
+
 
     count.textContent =
   "Showing " + filtered.length +
