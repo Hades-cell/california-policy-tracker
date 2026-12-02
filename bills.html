@@ -356,36 +356,47 @@ async function loadBillData() {
       return;
     }
 
-    filtered.forEach(bill => {
-      const card = document.createElement("div");
-      card.className = "bill-card";
+    
+filtered.forEach(bill => {
+  const card = document.createElement("div");
+  card.className = "bill-card";
 
-      const heading = document.createElement("h3");
-      heading.textContent =
-        (bill.bill_number || "Bill") + " — " +
-        (bill.title || "Title unavailable");
+  const heading = document.createElement("h3");
+  heading.textContent =
+    (bill.bill_number || "Bill") + " — " +
+    (bill.title || "Title unavailable");
 
-      const author = document.createElement("p");
-      author.textContent =
-        "Author: " + (bill.sponsor_name || "Not listed");
+  const details = [
+    ["Author", bill.sponsor_name],
+    ["Status", bill.status],
+    ["Last action", bill.last_action],
+    ["Action date", bill.last_action_date],
+    ["Committee", bill.current_committee],
+    ["Chamber", bill.origin_chamber]
+  ];
 
-      const billStatus = document.createElement("p");
-      billStatus.textContent =
-        "Status: " + (bill.status || "Not listed");
+  card.appendChild(heading);
 
-      card.append(heading, author, billStatus);
+  details.forEach(([label, value]) => {
+    if (value) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = label + ": " + value;
+      card.appendChild(paragraph);
+    }
+  });
 
-      if (bill.url) {
-        const link = document.createElement("a");
-        link.href = bill.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "View official bill";
-        card.appendChild(link);
-      }
+  if (bill.url) {
+    const link = document.createElement("a");
+    link.href = bill.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View official bill →";
+    card.appendChild(link);
+  }
 
-      list.appendChild(card);
-    });
+  list.appendChild(card);
+});
+    
   }
 
   try {
