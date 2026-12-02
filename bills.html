@@ -166,10 +166,11 @@ footer {
 <section class="panel">
   <h2>Search by Policy Topic</h2>
 
-  <p>
-    Explore legislation related to important
-    California policy areas.
-  </p>
+<p class="small">
+  Policy topics are automatically suggested using bill titles
+  and legislative actions. They are informational categories,
+  not official legislative classifications.
+</p>
 
   <div class="links">
 
@@ -400,7 +401,6 @@ function classifyTopic(bill) {
   return "Other";
 }
 
-  
   function displayBills() {
     const query = search.value.trim().toLowerCase();
 
@@ -458,14 +458,17 @@ const filtered = bills.filter(bill => {
     (bill.bill_number || "Bill") + " — " +
     (bill.title || "Title unavailable");
 
-  const details = [
-    ["Author", bill.sponsor_name],
-    ["Status", bill.status],
-    ["Last action", bill.last_action],
-    ["Action date", bill.last_action_date],
-    ["Committee", bill.current_committee],
-    ["Chamber", bill.origin_chamber]
-  ];
+  
+const details = [
+  ["Author", bill.sponsor_name],
+  ["Status", bill.status],
+  ["Suggested policy topic", classifyTopic(bill)],
+  ["Last action", bill.last_action],
+  ["Action date", bill.last_action_date],
+  ["Committee", bill.current_committee],
+  ["Chamber", bill.origin_chamber]
+];
+
 
   card.appendChild(heading);
 
