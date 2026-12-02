@@ -74,6 +74,24 @@ footer {
   font-size: 13px;
 }
 </style>
+  .bill-card {
+  background: #f4f6f9;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border-left: 4px solid #243b64;
+}
+
+.bill-card h3 {
+  margin-top: 0;
+}
+
+#trackerSearch {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  box-sizing: border-box;
+}
 </head>
 <body>
 
@@ -203,7 +221,13 @@ footer {
   <h2>California Bill Tracker</h2>
   <p id="dataStatus">Loading legislative data...</p>
   <p id="billCount">Checking bill records...</p>
-  <div id="billList"></div>
+  <<input
+  type="text"
+  id="trackerSearch"
+  placeholder="Search by bill number, title, or author..."
+/>
+
+<div id="billList"></div>
 </section>
  
   <h2>Explore Legislation</h2>
@@ -301,10 +325,67 @@ function searchBill() {
 
   
 <script>
+
 async function loadBillData() {
   const status = document.getElementById("dataStatus");
   const count = document.getElementById("billCount");
   const list = document.getElementById("billList");
+  const search = document.getElementById("trackerSearch");
+
+  let bills = [];
+
+  function displayBills() {
+    const query = search.value.trim().toLowerCase();
+
+    const filtered = bills.filter(bill =>
+      [
+        bill.bill_number,
+        bill.title,
+        bill.sponsor_name,
+        bill.status
+      ].join(" ").toLowerCase().includes(query)
+    );
+
+    list.innerHTML = "";
+
+    if (filtered.length === 0) {
+      list.textContent = bills.length
+        ? "No matching bills found."
+        : "No bill records have been imported yet.";
+      return;
+    }
+
+    filtered.forEach(bill => {
+      const card = document.createElement("div");
+      card.className = "bill-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent =
+        (bill.bill_number || "Bill") + " — " +
+        (bill.title || "Title unavailable");
+
+      const author = document.createElement("p");
+      author.textContent =
+        "Author: " + (bill.sponsor_name || "Not listed");
+
+      const billStatus = document.createElement("p");
+      billStatus.textContent =
+        "Status: " + (bill.status || "Not listed");
+
+      card.append(heading, author, billStatus);
+
+      if (bill.url) {
+        const link = document.createElement("a");
+        link.href = bill.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View official bill";
+        card.appendChild(link);
+      }
+
+      list.appendChild(card);
+    });
+  }
 
   try {
     const response = await fetch("./data/bills.json");
@@ -314,15 +395,13 @@ async function loadBillData() {
     }
 
     const data = await response.json();
+    bills = data.bills || [];
 
     status.textContent = "Legislative data connected successfully.";
-    count.textContent =
-      "Total bill records: " + data.bills.length;
+    count.textContent = "Total bill records: " + bills.length;
 
-    if (data.bills.length === 0) {
-      list.textContent =
-        "No bill records have been imported yet. Check back as the tracker develops.";
-    }
+    search.addEventListener("input", displayBills);
+    displayBills();
 
   } catch (error) {
     status.textContent = "Unable to load legislative data.";
