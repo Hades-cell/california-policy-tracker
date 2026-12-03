@@ -91,6 +91,41 @@ footer {
   margin: 12px 0;
   box-sizing: border-box;
 }
+
+.stats-dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card h3 {
+  color: #52647a;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  color: #102b4e;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .stats-dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
   
 </style>
 </head>
