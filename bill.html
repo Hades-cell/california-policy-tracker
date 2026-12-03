@@ -222,29 +222,30 @@ details.forEach(([label, value]) => {
   const title = document.createElement("strong");
   title.textContent = label;
 
-const content = document.createElement("p");
-content.textContent = value || "Not available";
-content.style.marginBottom = "0";
+  const content = document.createElement("p");
+  content.textContent = value || "Not available";
+  content.style.marginBottom = "0";
 
-if (label === "Status") {
-  content.style.display = "inline-block";
-  content.style.padding = "6px 12px";
-  content.style.borderRadius = "20px";
-  content.style.fontWeight = "bold";
+  if (label === "Status") {
+    content.style.display = "inline-block";
+    content.style.padding = "6px 12px";
+    content.style.borderRadius = "20px";
+    content.style.fontWeight = "bold";
 
-  const status = String(value || "").toLowerCase();
+    const status = String(value || "").toLowerCase();
 
-  if (status.includes("chaptered")) {
-    content.style.background = "#dcfce7";
-    content.style.color = "#166534";
-  } else if (status.includes("vetoed")) {
-    content.style.background = "#fee2e2";
-    content.style.color = "#991b1b";
-  } else {
-    content.style.background = "#dbeafe";
-    content.style.color = "#1e40af";
+    if (status.includes("chaptered")) {
+      content.style.background = "#dcfce7";
+      content.style.color = "#166534";
+    } else if (status.includes("vetoed")) {
+      content.style.background = "#fee2e2";
+      content.style.color = "#991b1b";
+    } else {
+      content.style.background = "#dbeafe";
+      content.style.color = "#1e40af";
+    }
   }
-  
+
   item.appendChild(title);
   item.appendChild(content);
   infoGrid.appendChild(item);
