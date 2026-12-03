@@ -189,6 +189,69 @@ actionSection.appendChild(actionDate);
 
 container.appendChild(actionSection);
 
+// Add bill milestone timeline
+const timelineSection = document.createElement("section");
+timelineSection.style.marginTop = "30px";
+
+const timelineHeading = document.createElement("h2");
+timelineHeading.textContent = "Bill Milestones";
+
+const timelineNote = document.createElement("p");
+timelineNote.textContent =
+  "Key recorded milestones. This is not a complete legislative history.";
+timelineNote.style.color = "#64748b";
+timelineNote.style.fontSize = "14px";
+
+timelineSection.appendChild(timelineHeading);
+timelineSection.appendChild(timelineNote);
+
+// Timeline entries
+const milestones = [
+  {
+    title: "Bill Introduced",
+    date: bill.date || "Date not available",
+    description: "The bill's recorded introduction date."
+  },
+  {
+    title: "Latest Recorded Action",
+    date: bill.last_action_date || "Date not available",
+    description: bill.last_action || "No action information available."
+  },
+  {
+    title: "Current Status",
+    date: "Current recorded status",
+    description: bill.status || "Status not available."
+  }
+];
+
+milestones.forEach((milestone, index) => {
+  const item = document.createElement("div");
+  item.style.padding = "16px";
+  item.style.marginTop = "12px";
+  item.style.borderLeft = "4px solid #245a91";
+  item.style.background = "#f1f5f9";
+  item.style.borderRadius = "6px";
+
+  const title = document.createElement("h3");
+  title.textContent = milestone.title;
+  title.style.margin = "0 0 8px 0";
+
+  const date = document.createElement("strong");
+  date.textContent = milestone.date;
+
+  const description = document.createElement("p");
+  description.textContent = milestone.description;
+  description.style.marginBottom = "0";
+
+  item.appendChild(title);
+  item.appendChild(date);
+  item.appendChild(description);
+
+  timelineSection.appendChild(item);
+});
+
+container.appendChild(timelineSection);
+    
 // Add bill information heading
 const infoHeading = document.createElement("h2");
 infoHeading.textContent = "Bill Information";
