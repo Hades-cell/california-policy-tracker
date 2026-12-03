@@ -28,6 +28,7 @@ def main():
         "bill_number",
         "bill_id",
         "title",
+        "digest",
         "sponsor_name",
         "status",
         "url",
