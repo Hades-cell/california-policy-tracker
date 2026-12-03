@@ -599,7 +599,24 @@ pagination.appendChild(nextButton);
 
     const data = await response.json();
     bills = data.bills || [];
+// Update statistics dashboard
+document.getElementById("totalBills").textContent = bills.length;
 
+document.getElementById("assemblyBills").textContent =
+  bills.filter(b =>
+    (b.origin_chamber || "").toLowerCase().includes("assembly")
+  ).length;
+
+document.getElementById("senateBills").textContent =
+  bills.filter(b =>
+    (b.origin_chamber || "").toLowerCase().includes("senate")
+  ).length;
+
+document.getElementById("statusCount").textContent =
+  new Set(
+    bills.map(b => b.status).filter(Boolean)
+  ).size;
+   
 const statusFilter = document.getElementById("statusFilter");
 const chamberFilter = document.getElementById("chamberFilter");
 
