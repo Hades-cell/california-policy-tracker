@@ -254,14 +254,24 @@ if (label === "Status") {
 container.appendChild(infoGrid);
     
 
-    if (bill.url) {
-      const link = document.createElement("a");
-      link.href = bill.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "View Official Legislative Record";
-      container.appendChild(document.createElement("br"));
-      container.appendChild(link);
+  if (bill.url) {
+  const link = document.createElement("a");
+  link.href = bill.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "View Official Legislative Record";
+
+  link.style.display = "inline-block";
+  link.style.marginTop = "24px";
+  link.style.padding = "12px 20px";
+  link.style.background = "#142d4e";
+  link.style.color = "#ffffff";
+  link.style.textDecoration = "none";
+  link.style.borderRadius = "7px";
+  link.style.fontWeight = "bold";
+
+  container.appendChild(link);
+  }
     }
 
   } catch (error) {
