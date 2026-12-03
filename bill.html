@@ -154,6 +154,17 @@ async function loadBill() {
     container.innerHTML = "";
     container.appendChild(heading);
 
+// Add bill overview
+const overview = document.createElement("p");
+overview.textContent =
+  "This page provides an overview of this California bill, " +
+  "including its author, legislative status, policy area, " +
+  "and recorded actions.";
+overview.style.color = "#526174";
+overview.style.lineHeight = "1.6";
+
+container.appendChild(overview);
+    
     const details = [
       ["Author", bill.sponsor_name],
       ["Status", bill.status],
