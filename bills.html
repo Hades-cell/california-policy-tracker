@@ -237,12 +237,36 @@ footer {
   <option value="number">Bill number (A–Z)</option>
 </select>
   
-  <<input
+  <input
   type="text"
   id="trackerSearch"
   placeholder="Search by bill number, title, or author..."
 />
 
+<div class="stats-dashboard">
+
+  <div class="stat-card">
+    <h3>Total Bills</h3>
+    <p id="totalBills">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Assembly Bills</h3>
+    <p id="assemblyBills">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Senate Bills</h3>
+    <p id="senateBills">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Statuses Tracked</h3>
+    <p id="statusCount">0</p>
+  </div>
+
+</div>
+  
 <div id="billList"></div>
 </section>
  
