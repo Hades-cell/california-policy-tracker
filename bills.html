@@ -510,13 +510,17 @@ const topicValue =
   document.getElementById("sortFilter").value;
 
 const filtered = bills.filter(bill => {
-  const searchMatch = [
-    bill.bill_number,
-    bill.title,
-    bill.sponsor_name,
-    bill.status
-  ].join(" ").toLowerCase().includes(query);
+  const searchableText = [
+  bill.bill_number,
+  bill.title,
+  bill.sponsor_name,
+  bill.status
+].join(" ").toLowerCase().replace(/\s+/g, "");
 
+const normalizedQuery = query.replace(/\s+/g, "");
+
+const searchMatch = searchableText.includes(normalizedQuery);
+  
   const statusMatch =
     !statusValue ||
     (bill.status || "").trim().toLowerCase() ===
