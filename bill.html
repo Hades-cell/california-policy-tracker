@@ -233,33 +233,6 @@ details.forEach(([label, value]) => {
 
 container.appendChild(infoGrid);
     
-    const details = [
-      ["Author", bill.sponsor_name],
-      ["Status", bill.status],
-      ["Suggested Policy Topic", classifyTopic(bill)],
-      ["Introduction Date", bill.date],
-      ["Last Action", bill.last_action],
-      ["Last Action Date", bill.last_action_date],
-      ["Committee", bill.current_committee],
-      ["Chamber", bill.origin_chamber]
-    ];
-
-    details.forEach(([label, value]) => {
-      if (value) {
-        const row = document.createElement("div");
-        row.className = "detail";
-
-        const name = document.createElement("span");
-        name.className = "label";
-        name.textContent = label + ": ";
-
-        const content = document.createElement("span");
-        content.textContent = value;
-
-        row.append(name, content);
-        container.appendChild(row);
-      }
-    });
 
     if (bill.url) {
       const link = document.createElement("a");
