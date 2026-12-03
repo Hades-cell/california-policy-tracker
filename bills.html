@@ -363,6 +363,8 @@ async function loadBillData() {
   const search = document.getElementById("trackerSearch");
 
   let bills = [];
+  let currentPage = 1;
+const pageSize = 25;
 
 
 function classifyTopic(bill) {
@@ -470,13 +472,29 @@ if (sortValue === "newest") {
   );
 }
     
-    count.textContent =
-  "Showing " + filtered.length +
-  " of " + bills.length + " bills";
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+
+if (currentPage > totalPages) {
+  currentPage = totalPages;
+}
+
+const startIndex = (currentPage - 1) * pageSize;
+
+const paginatedBills = filtered.slice(
+  startIndex,
+  startIndex + pageSize
+);
+
+count.textContent =
+  "Showing " +
+  (filtered.length === 0 ? 0 : startIndex + 1) +
+  "–" +
+  Math.min(startIndex + pageSize, filtered.length) +
+  " of " + filtered.length + " matching bills";
   
     list.innerHTML = "";
 
-    filtered.forEach(bill => {
+    paginatedBills.forEach(bill => {
   const card = document.createElement("div");
   card.className = "bill-card";
 
@@ -525,7 +543,41 @@ card.appendChild(detailLink);
       
   list.appendChild(card);
 });
-    
+let pagination = document.getElementById("pagination");
+
+if (!pagination) {
+  pagination = document.createElement("div");
+  pagination.id = "pagination";
+  list.insertAdjacentElement("afterend", pagination);
+}
+
+pagination.innerHTML = "";
+
+const previousButton = document.createElement("button");
+previousButton.textContent = "Previous";
+previousButton.disabled = currentPage === 1;
+
+previousButton.addEventListener("click", () => {
+  currentPage--;
+  displayBills();
+});
+
+const pageLabel = document.createElement("span");
+pageLabel.textContent =
+  " Page " + currentPage + " of " + totalPages + " ";
+
+const nextButton = document.createElement("button");
+nextButton.textContent = "Next";
+nextButton.disabled = currentPage === totalPages;
+
+nextButton.addEventListener("click", () => {
+  currentPage++;
+  displayBills();
+});
+
+pagination.appendChild(previousButton);
+pagination.appendChild(pageLabel);
+pagination.appendChild(nextButton);    
   }
 
   try {
@@ -559,19 +611,37 @@ const chamberFilter = document.getElementById("chamberFilter");
     chamberFilter.appendChild(option);
   });
 
-statusFilter.addEventListener("change", displayBills);
-chamberFilter.addEventListener("change", displayBills);
-
-    document.getElementById("topicFilter")
-  .addEventListener("change", displayBills);
+document.getElementById("topicFilter")
+  .addEventListener("change", () => {
+    currentPage = 1;
+    displayBills();
+  });
 
 document.getElementById("sortFilter")
-  .addEventListener("change", displayBills);
+  .addEventListener("change", () => {
+    currentPage = 1;
+    displayBills();
+  });
+
+    document.getElementById("topicFilter")
+  .addEventListener("change", () => {
+    currentPage = 1;
+    displayBills();
+  });
+
+document.getElementById("sortFilter")
+  .addEventListener("change", () => {
+    currentPage = 1;
+    displayBills();
+  });
     
     status.textContent = "Legislative data connected successfully.";
     count.textContent = "Total bill records: " + bills.length;
 
-    search.addEventListener("input", displayBills);
+    search.addEventListener("input", () => {
+  currentPage = 1;
+  displayBills();
+});
 
 
 displayBills();
