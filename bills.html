@@ -766,16 +766,14 @@ document.getElementById("sortFilter")
     displayBills();
   });
 
-    document.getElementById("topicFilter")
-  .addEventListener("change", () => {
-    currentPage = 1;
-    displayBills();
-  });
-
-document.getElementById("sortFilter")
-  .addEventListener("change", () => {
-    currentPage = 1;
-    displayBills();
+// Refresh results when any filter changes
+["statusFilter", "chamberFilter", "topicFilter", "sortFilter"]
+  .forEach(filterId => {
+    document.getElementById(filterId)
+      .addEventListener("change", () => {
+        currentPage = 1;
+        displayBills();
+      });
   });
     
     status.textContent = "Legislative data connected successfully.";
