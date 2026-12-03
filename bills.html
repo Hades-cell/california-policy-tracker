@@ -562,7 +562,10 @@ const chamberFilter = document.getElementById("chamberFilter");
 statusFilter.addEventListener("change", displayBills);
 chamberFilter.addEventListener("change", displayBills);
 
-document.getElementById("topicFilter")
+    document.getElementById("topicFilter")
+  .addEventListener("change", displayBills);
+
+document.getElementById("sortFilter")
   .addEventListener("change", displayBills);
     
     status.textContent = "Legislative data connected successfully.";
