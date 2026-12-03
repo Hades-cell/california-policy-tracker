@@ -656,7 +656,28 @@ document.getElementById("statusCount").textContent =
   new Set(
     bills.map(b => b.status).filter(Boolean)
   ).size;
-   
+
+    // Build bills-by-status breakdown
+const statusTotals = {};
+
+bills.forEach(bill => {
+  const statusName = (bill.status || "Unknown").trim();
+
+  statusTotals[statusName] =
+    (statusTotals[statusName] || 0) + 1;
+});
+
+const breakdown = document.getElementById("statusBreakdown");
+breakdown.innerHTML = "";
+
+Object.entries(statusTotals)
+  .sort((a, b) => b[1] - a[1])
+  .forEach(([statusName, total]) => {
+    const row = document.createElement("p");
+    row.textContent = statusName + ": " + total + " bills";
+    breakdown.appendChild(row);
+  });
+    
 const statusFilter = document.getElementById("statusFilter");
 const chamberFilter = document.getElementById("chamberFilter");
 
