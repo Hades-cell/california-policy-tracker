@@ -165,6 +165,31 @@ overview.style.lineHeight = "1.6";
 
 container.appendChild(overview);
 
+// Add quick bill summary
+const summarySection = document.createElement("section");
+summarySection.style.marginTop = "20px";
+summarySection.style.padding = "18px";
+summarySection.style.background = "#eaf1f8";
+summarySection.style.borderRadius = "8px";
+
+const summaryHeading = document.createElement("h2");
+summaryHeading.textContent = "Quick Summary";
+
+const summaryText = document.createElement("p");
+summaryText.textContent =
+  "This bill is currently recorded as " +
+  (bill.status || "having an unknown status") +
+  ". Its latest recorded action was: " +
+  (bill.last_action || "No action information available.") +
+  ". The automatically suggested policy topic is " +
+  classifyTopic(bill) + ".";
+
+summaryText.style.lineHeight = "1.6";
+
+summarySection.appendChild(summaryHeading);
+summarySection.appendChild(summaryText);
+container.appendChild(summarySection);
+    
 // Add latest legislative action section
 const actionSection = document.createElement("section");
 actionSection.style.marginTop = "28px";
