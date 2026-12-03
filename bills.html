@@ -299,6 +299,27 @@ footer {
     <h3>Statuses Tracked</h3>
     <p id="statusCount">0</p>
   </div>
+<div class="stats-dashboard">
+
+  <div class="stat-card">
+    <h3>Signed Into Law</h3>
+    <p id="signedBills">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Vetoed</h3>
+    <p id="vetoedBills">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Died</h3>
+    <p id="diedBills">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>In Committee</h3>
+    <p id="committeeBills">0</p>
+  </div>
 
 </div>
 
@@ -656,7 +677,28 @@ document.getElementById("statusCount").textContent =
   new Set(
     bills.map(b => b.status).filter(Boolean)
   ).size;
+// Update legislative outcome statistics
 
+document.getElementById("signedBills").textContent =
+  bills.filter(b =>
+    (b.status || "").toLowerCase().includes("chaptered")
+  ).length;
+
+document.getElementById("vetoedBills").textContent =
+  bills.filter(b =>
+    (b.status || "").toLowerCase().includes("vetoed")
+  ).length;
+
+document.getElementById("diedBills").textContent =
+  bills.filter(b =>
+    (b.status || "").toLowerCase().includes("died")
+  ).length;
+
+document.getElementById("committeeBills").textContent =
+  bills.filter(b =>
+    (b.status || "").toLowerCase().includes("committee")
+  ).length;
+    
     // Build bills-by-status breakdown
 const statusTotals = {};
 
