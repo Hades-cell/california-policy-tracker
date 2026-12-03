@@ -273,6 +273,29 @@ document.createElement("a");
   container.appendChild(link);
   }
 
+// Add data transparency notice
+const dataNotice = document.createElement("section");
+dataNotice.style.marginTop = "30px";
+dataNotice.style.padding = "16px";
+dataNotice.style.background = "#f1f5f9";
+dataNotice.style.borderLeft = "4px solid #245a91";
+dataNotice.style.borderRadius = "6px";
+
+const noticeHeading = document.createElement("h3");
+noticeHeading.textContent = "About This Information";
+
+const noticeText = document.createElement("p");
+noticeText.textContent =
+  "Bill information is provided for educational and public " +
+  "transparency purposes. Policy topics are automatically " +
+  "classified using keywords and may not reflect the complete " +
+  "scope of a bill. Consult the official legislative record " +
+  "for authoritative information.";
+
+dataNotice.appendChild(noticeHeading);
+dataNotice.appendChild(noticeText);
+container.appendChild(dataNotice);
+    
   } catch (error) {
     container.textContent = error.message;
   }
