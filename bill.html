@@ -165,6 +165,27 @@ overview.style.lineHeight = "1.6";
 
 container.appendChild(overview);
 
+// Official Legislative Digest
+const digestSection = document.createElement("section");
+digestSection.style.marginTop = "24px";
+digestSection.style.padding = "20px";
+digestSection.style.background = "#f1f5f9";
+digestSection.style.borderRadius = "10px";
+
+const digestHeading = document.createElement("h2");
+digestHeading.textContent = "What This Bill Does";
+
+const digestText = document.createElement("p");
+digestText.textContent = bill.digest
+  ? bill.digest
+  : "An official digest is not available for this bill.";
+
+digestText.style.lineHeight = "1.7";
+
+digestSection.appendChild(digestHeading);
+digestSection.appendChild(digestText);
+container.appendChild(digestSection);
+    
 // Add quick bill summary
 const summarySection = document.createElement("section");
 summarySection.style.marginTop = "20px";
