@@ -188,6 +188,13 @@ actionSection.appendChild(actionText);
 actionSection.appendChild(actionDate);
 
 container.appendChild(actionSection);
+
+// Add bill information heading
+const infoHeading = document.createElement("h2");
+infoHeading.textContent = "Bill Information";
+infoHeading.style.marginTop = "30px";
+
+container.appendChild(infoHeading);
     
     const details = [
       ["Author", bill.sponsor_name],
