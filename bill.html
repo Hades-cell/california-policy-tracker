@@ -209,7 +209,7 @@ const details = [
   ["Policy Topic", classifyTopic(bill)],
   ["Introduction Date", bill.date],
   ["Chamber", bill.origin_chamber],
-  ["Committee", bill.current_committee]
+  ["Committee", bill.current_committee],
   ["Bill ID", bill.bill_id]
 ];
 
@@ -254,6 +254,29 @@ details.forEach(([label, value]) => {
 
 container.appendChild(infoGrid);
 
+// Add copy bill ID button
+const copyButton = document.createElement("button");
+copyButton.textContent = "Copy Bill ID";
+
+copyButton.style.marginTop = "20px";
+copyButton.style.padding = "10px 16px";
+copyButton.style.background = "#e8eef5";
+copyButton.style.color = "#142d4e";
+copyButton.style.border = "1px solid #cbd5e1";
+copyButton.style.borderRadius = "7px";
+copyButton.style.fontWeight = "bold";
+
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(String(bill.bill_id));
+    copyButton.textContent = "Copied!";
+  } catch (error) {
+    copyButton.textContent = "Unable to copy";
+  }
+});
+
+container.appendChild(copyButton);
+    
 if (bill.url) {
   const link =
 document.createElement("a");
