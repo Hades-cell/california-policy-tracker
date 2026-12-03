@@ -195,6 +195,43 @@ infoHeading.textContent = "Bill Information";
 infoHeading.style.marginTop = "30px";
 
 container.appendChild(infoHeading);
+
+// Display key bill information
+const infoGrid = document.createElement("div");
+infoGrid.style.display = "grid";
+infoGrid.style.gridTemplateColumns = "repeat(auto-fit, minmax(200px, 1fr))";
+infoGrid.style.gap = "16px";
+infoGrid.style.marginTop = "16px";
+
+const details = [
+  ["Author", bill.sponsor_name],
+  ["Status", bill.status],
+  ["Policy Topic", classifyTopic(bill)],
+  ["Introduction Date", bill.date],
+  ["Chamber", bill.origin_chamber],
+  ["Committee", bill.current_committee]
+];
+
+details.forEach(([label, value]) => {
+  const item = document.createElement("div");
+  item.style.padding = "16px";
+  item.style.background = "#ffffff";
+  item.style.border = "1px solid #dbe2ea";
+  item.style.borderRadius = "8px";
+
+  const title = document.createElement("strong");
+  title.textContent = label;
+
+  const content = document.createElement("p");
+  content.textContent = value || "Not available";
+  content.style.marginBottom = "0";
+
+  item.appendChild(title);
+  item.appendChild(content);
+  infoGrid.appendChild(item);
+});
+
+container.appendChild(infoGrid);
     
     const details = [
       ["Author", bill.sponsor_name],
