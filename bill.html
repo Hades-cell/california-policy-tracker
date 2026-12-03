@@ -164,6 +164,30 @@ overview.style.color = "#526174";
 overview.style.lineHeight = "1.6";
 
 container.appendChild(overview);
+
+// Add latest legislative action section
+const actionSection = document.createElement("section");
+actionSection.style.marginTop = "28px";
+actionSection.style.padding = "20px";
+actionSection.style.background = "#f1f5f9";
+actionSection.style.borderRadius = "10px";
+
+const actionHeading = document.createElement("h2");
+actionHeading.textContent = "Latest Recorded Legislative Action";
+
+const actionText = document.createElement("p");
+actionText.textContent = bill.last_action || "No action information available.";
+
+const actionDate = document.createElement("p");
+actionDate.textContent = bill.last_action_date
+  ? "Date: " + bill.last_action_date
+  : "Date: Not available";
+
+actionSection.appendChild(actionHeading);
+actionSection.appendChild(actionText);
+actionSection.appendChild(actionDate);
+
+container.appendChild(actionSection);
     
     const details = [
       ["Author", bill.sponsor_name],
