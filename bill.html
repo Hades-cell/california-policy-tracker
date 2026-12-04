@@ -411,15 +411,17 @@ document.createElement("a");
   }
 
 // Add data transparency notice
-const dataNotice = document.createElement("section");
+const dataNotice = document.createElement("details");
 dataNotice.style.marginTop = "30px";
 dataNotice.style.padding = "16px";
 dataNotice.style.background = "#f1f5f9";
 dataNotice.style.borderLeft = "4px solid #245a91";
 dataNotice.style.borderRadius = "6px";
 
-const noticeHeading = document.createElement("h3");
+const noticeHeading = document.createElement("summary");
 noticeHeading.textContent = "About This Information";
+noticeHeading.style.fontWeight = "bold";
+noticeHeading.style.cursor = "pointer";
 
 const noticeText = document.createElement("p");
 noticeText.textContent =
