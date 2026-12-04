@@ -129,7 +129,7 @@ def main():
         }
     )
 
-    shards = {str(i): [] for i in range(16)}
+    shards = {key: [] for key in "0123456789abcdef"}
 
     for member in members:
         shard = get_shard(member["bill_id"])
