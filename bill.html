@@ -191,15 +191,18 @@ digestSection.appendChild(digestText);
 container.appendChild(digestSection);
     
 // Add quick bill summary
-const summarySection = document.createElement("section");
+const summarySection = document.createElement("details");
 summarySection.style.marginTop = "20px";
 summarySection.style.padding = "18px";
 summarySection.style.background = "#eaf1f8";
 summarySection.style.borderRadius = "8px";
 
-const summaryHeading = document.createElement("h2");
+const summaryHeading = document.createElement("summary");
 summaryHeading.textContent = "Quick Summary";
-
+summaryHeading.style.fontSize = "1.25rem";
+summaryHeading.style.fontWeight = "bold";
+summaryHeading.style.cursor = "pointer";
+    
 const summaryText = document.createElement("p");
 summaryText.textContent =
   "This bill is currently recorded as " +
