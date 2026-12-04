@@ -217,6 +217,8 @@ summaryText.style.lineHeight = "1.6";
 summarySection.appendChild(summaryHeading);
 summarySection.appendChild(summaryText);
 container.appendChild(summarySection);
+
+await loadVotingRecords(bill, container);
     
 // Add latest legislative action section
 const actionSection = document.createElement("details");
@@ -441,8 +443,6 @@ dataNotice.appendChild(noticeHeading);
 dataNotice.appendChild(noticeText);
 container.appendChild(dataNotice);
 
-await loadVotingRecords(bill, container);
-  
   } catch (error) {
     container.textContent = error.message;
   }
