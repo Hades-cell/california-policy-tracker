@@ -219,14 +219,17 @@ summarySection.appendChild(summaryText);
 container.appendChild(summarySection);
     
 // Add latest legislative action section
-const actionSection = document.createElement("section");
+const actionSection = document.createElement("details");
 actionSection.style.marginTop = "28px";
 actionSection.style.padding = "20px";
 actionSection.style.background = "#f1f5f9";
 actionSection.style.borderRadius = "10px";
-
-const actionHeading = document.createElement("h2");
+    
+const actionHeading = document.createElement("summary");
 actionHeading.textContent = "Latest Recorded Legislative Action";
+actionHeading.style.fontSize = "1.25rem";
+actionHeading.style.fontWeight = "bold";
+actionHeading.style.cursor = "pointer";
 
 const actionText = document.createElement("p");
 actionText.textContent = bill.last_action || "No action information available.";
