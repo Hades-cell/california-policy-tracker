@@ -167,13 +167,17 @@ container.appendChild(overview);
 
 // Official Legislative Digest
 const digestSection = document.createElement("section");
+const digestSection = document.createElement("details");
 digestSection.style.marginTop = "24px";
 digestSection.style.padding = "20px";
 digestSection.style.background = "#f1f5f9";
 digestSection.style.borderRadius = "10px";
 
-const digestHeading = document.createElement("h2");
+const digestHeading = document.createElement("summary");
 digestHeading.textContent = "What This Bill Does";
+digestHeading.style.fontSize = "1.25rem";
+digestHeading.style.fontWeight = "bold";
+digestHeading.style.cursor = "pointer";
 
 const digestText = document.createElement("p");
 digestText.textContent = bill.digest
@@ -181,6 +185,7 @@ digestText.textContent = bill.digest
   : "An official digest is not available for this bill.";
 
 digestText.style.lineHeight = "1.7";
+digestText.style.marginTop = "16px";
 
 digestSection.appendChild(digestHeading);
 digestSection.appendChild(digestText);
