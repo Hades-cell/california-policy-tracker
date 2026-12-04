@@ -428,12 +428,138 @@ noticeText.textContent =
 dataNotice.appendChild(noticeHeading);
 dataNotice.appendChild(noticeText);
 container.appendChild(dataNotice);
-    
+
+await loadVotingRecords(bill, container);
+  
   } catch (error) {
     container.textContent = error.message;
   }
 }
 
+
+async function loadVotingRecords(bill, container) {
+  const section = document.createElement("section");
+  section.style.marginTop = "30px";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Official Voting Records";
+
+  const intro = document.createElement("p");
+  intro.textContent =
+    "Recorded roll-call votes associated with this bill.";
+  intro.style.color = "#64748b";
+
+  section.appendChild(heading);
+  section.appendChild(intro);
+  container.appendChild(section);
+
+  try {
+    const response = await fetch("./data/votes.json");
+
+    if (!response.ok) {
+      throw new Error("Unable to load voting records.");
+    }
+
+    const data = await response.json();
+
+    const billVotes = (data.votes || []).filter(
+      vote => String(vote.bill_id) === String(bill.bill_id)
+    );
+
+    if (billVotes.length === 0) {
+      const message = document.createElement("p");
+      message.textContent =
+        "No recorded roll-call votes were found for this bill.";
+      section.appendChild(message);
+      return;
+    }
+
+    const shard = billVotes[0].member_votes_shard;
+    let members = [];
+
+    if (shard) {
+      const memberResponse = await fetch(
+        "./data/member_votes/" + shard + ".json"
+      );
+
+      if (memberResponse.ok) {
+        const memberData = await memberResponse.json();
+        members = memberData.member_votes || [];
+      }
+    }
+
+    billVotes.forEach(vote => {
+      const card = document.createElement("div");
+      card.style.padding = "18px";
+      card.style.marginTop = "16px";
+      card.style.background = "#f1f5f9";
+      card.style.borderRadius = "8px";
+
+      const motion = document.createElement("h3");
+      motion.textContent = vote.motion || "Recorded vote";
+
+      const date = document.createElement("p");
+      date.textContent = "Date: " + (vote.date || "Not available");
+
+      const chamber = document.createElement("p");
+      chamber.textContent =
+        "Chamber: " + (vote.chamber || "Not available");
+
+      const totals = document.createElement("p");
+      totals.textContent =
+        "Ayes: " + (vote.ayes ?? "Not available") +
+        " | Noes: " + (vote.noes ?? "Not available") +
+        " | Not Voting: " + (vote.not_voting ?? "Not available");
+
+      const result = document.createElement("p");
+      result.textContent =
+        "Result: " + (vote.result || "Not available");
+
+      card.appendChild(motion);
+      card.appendChild(date);
+      card.appendChild(chamber);
+      card.appendChild(totals);
+      card.appendChild(result);
+
+      const individualHeading = document.createElement("h4");
+      individualHeading.textContent = "Individual Legislator Votes";
+      individualHeading.style.marginTop = "20px";
+      card.appendChild(individualHeading);
+
+      const individualVotes = members.filter(member =>
+        String(member.vote_id) === String(vote.vote_id) &&
+        String(member.bill_id) === String(bill.bill_id)
+      );
+
+      if (individualVotes.length === 0) {
+        const message = document.createElement("p");
+        message.textContent =
+          "Individual legislator votes are not available.";
+        card.appendChild(message);
+      } else {
+        individualVotes.forEach(member => {
+          const row = document.createElement("p");
+          row.style.margin = "6px 0";
+          row.textContent =
+            (member.legislator || "Unknown legislator") +
+            " — " + (member.vote || "Not recorded");
+
+          card.appendChild(row);
+        });
+      }
+
+      section.appendChild(card);
+    });
+
+  } catch (error) {
+    const message = document.createElement("p");
+    message.textContent =
+      "Voting records could not be loaded: " + error.message;
+    section.appendChild(message);
+  }
+}
+
+  
 function classifyTopic(bill) {
   const text = (
     (bill.title || "") + " " +
