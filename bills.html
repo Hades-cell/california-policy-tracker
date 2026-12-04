@@ -126,14 +126,48 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-  
+ .brand-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.site-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .site-logo {
+    width: 70px;
+    height: 70px;
+  }
+
+  .brand-container {
+    gap: 10px;
+  }
+} 
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">CALIFORNIA POLICY TRACKER</div>
-  <p>Transparency. Accountability. Understanding.</p>
+  <div class="brand-container">
+    <img src="images/cpt-logo.png" alt="California Policy Tracker logo" class="site-logo">
+
+    <div class="brand-text">
+      <div class="brand">CALIFORNIA POLICY TRACKER</div>
+      <div class="tagline">Transparency. Accountability. Understanding.</div>
+    </div>
+  </div>
 </header>
 
 <nav>
