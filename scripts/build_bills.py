@@ -1,5 +1,7 @@
 
 import json
+import hashlib
+from pathlib import Path
 from datetime import datetime, timezone
 from io import BytesIO
 
@@ -12,7 +14,8 @@ BASE_URL = (
 )
 
 SESSION = "2025-2026"
-OUTPUT_FILE = "data/bills.json"
+DATA_DIR = Path("data")
+SHARD_DIR = DATA_DIR / "member_votes"
 
 
 def download_table(path):
@@ -27,8 +30,30 @@ def records_from_dataframe(df):
     return df.to_dict(orient="records")
 
 
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, separators=(",", ":"))
+
+    size_mb = Path(path).stat().st_size / (1024 * 1024)
+    print(f"Saved {path} ({size_mb:.2f} MB)")
+
+    if size_mb >= 90:
+        raise ValueError(
+            f"{path} is too large for safe GitHub storage."
+        )
+
+
+def get_shard(bill_id):
+    return hashlib.sha256(
+        str(bill_id).encode("utf-8")
+    ).hexdigest()[:1]
+
+
 def main():
-    print("Downloading California bill records...")
+    DATA_DIR.mkdir(exist_ok=True)
+    SHARD_DIR.mkdir(exist_ok=True)
+
+    print("Downloading bill records...")
     bills_df = download_table(f"bills/{SESSION}.parquet")
 
     bill_columns = [
@@ -58,49 +83,87 @@ def main():
         f"member_votes/{SESSION}.parquet"
     )
 
+    vote_columns = [
+        "vote_id",
+        "bill_id",
+        "session",
+        "date",
+        "date_time",
+        "chamber",
+        "location_code",
+        "location",
+        "motion",
+        "ayes",
+        "noes",
+        "not_voting",
+        "result",
+        "file_item"
+    ]
+
+    votes_df = votes_df[vote_columns].fillna("")
+    votes = records_from_dataframe(votes_df)
+
     member_columns = [
         "vote_id",
+        "bill_id",
         "legislator",
         "legislator_id",
         "vote"
     ]
 
     members_df = members_df[member_columns].fillna("")
+    members = records_from_dataframe(members_df)
 
-    member_groups = {}
-    for record in records_from_dataframe(members_df):
-        vote_id = record["vote_id"]
-        member_groups.setdefault(vote_id, []).append(record)
+    print("Preparing vote files...")
 
-    vote_records = records_from_dataframe(votes_df)
+    for vote in votes:
+        vote["member_votes_shard"] = get_shard(
+            vote["bill_id"]
+        )
 
-    votes_by_bill = {}
+    save_json(
+        DATA_DIR / "votes.json",
+        {
+            "session": SESSION,
+            "votes": votes
+        }
+    )
 
-    for vote in vote_records:
-        vote_id = vote["vote_id"]
-        vote["member_votes"] = member_groups.get(vote_id, [])
+    shards = {str(i): [] for i in range(16)}
 
-        bill_id = vote["bill_id"]
-        votes_by_bill.setdefault(bill_id, []).append(vote)
+    for member in members:
+        shard = get_shard(member["bill_id"])
+        shards[shard].append(member)
 
-    for bill in bills:
-        bill["votes"] = votes_by_bill.get(bill["bill_id"], [])
+    for shard, records in shards.items():
+        save_json(
+            SHARD_DIR / f"{shard}.json",
+            {
+                "session": SESSION,
+                "member_votes": records
+            }
+        )
 
-    output = {
-        "last_updated": datetime.now(timezone.utc).isoformat(),
-        "source": "California Legislative Information via California Bills dataset",
-        "license": "CC0 1.0",
-        "session": SESSION,
-        "bills": bills
-    }
-
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
-        json.dump(output, file, ensure_ascii=False, indent=2)
-
-    total_votes = sum(len(bill["votes"]) for bill in bills)
+    save_json(
+        DATA_DIR / "bills.json",
+        {
+            "last_updated": datetime.now(
+                timezone.utc
+            ).isoformat(),
+            "source": (
+                "California Legislative Information via "
+                "California Bills dataset"
+            ),
+            "license": "CC0 1.0",
+            "session": SESSION,
+            "bills": bills
+        }
+    )
 
     print(f"Successfully imported {len(bills)} bills.")
-    print(f"Successfully attached {total_votes} roll-call votes.")
+    print(f"Successfully imported {len(votes)} roll-call votes.")
+    print(f"Successfully imported {len(members)} individual votes.")
+    print("Vote data saved separately in 16 smaller files.")
 
 
 if __name__ == "__main__":
