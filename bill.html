@@ -443,11 +443,17 @@ await loadVotingRecords(bill, container);
 
 
 async function loadVotingRecords(bill, container) {
-  const section = document.createElement("section");
-  section.style.marginTop = "30px";
+  const section = document.createElement("details");
+section.style.marginTop = "30px";
+section.style.padding = "20px";
+section.style.background = "#f1f5f9";
+section.style.borderRadius = "10px";
 
-  const heading = document.createElement("h2");
-  heading.textContent = "Official Voting Records";
+  const heading = document.createElement("summary");
+heading.textContent = "Official Voting Records";
+heading.style.fontSize = "1.25rem";
+heading.style.fontWeight = "bold";
+heading.style.cursor = "pointer";
 
   const intro = document.createElement("p");
   intro.textContent =
