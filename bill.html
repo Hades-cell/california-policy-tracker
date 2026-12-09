@@ -537,11 +537,11 @@ try {
   } else {
     billActions.forEach(action => {
       const item = document.createElement("div");
-      item.style.padding = "16px";
-      item.style.marginTop = "12px";
-      item.style.borderLeft = "4px solid #245B3A";
-      item.style.background = "#f1f5f9";
-      item.style.borderRadius = "6px";
+     item.style.padding = "14px";
+ item.style.marginBottom = "12px";
+item.style.borderLeft = "4px solid #245B3A";
+item.style.backgroundColor = "var(--card-background, #F3F1EB)";
+item.style.borderRadius = "6px";
 
 const sequence = document.createElement("span");
 sequence.textContent = "Action #" + action.seq;
