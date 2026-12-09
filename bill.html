@@ -164,8 +164,18 @@ async function loadBill() {
     if (!billId) {
       throw new Error("No bill ID was provided.");
     }
+    
+const sessionCode = billId.substring(0, 8);
+const folderName =
+  sessionCode === "20252026" ? "2025-2026" :
+  sessionCode === "20272028" ? "2027-2028" :
+  null;
 
-    const response = await fetch("./data/bills.json");
+if (!folderName) {
+  throw new Error("This legislative session is not supported yet.");
+}
+    
+    const response = await fetch(`./data/${folderName}/bills.json`);
 
     if (!response.ok) {
       throw new Error("Unable to load bill database.");
@@ -507,7 +517,17 @@ heading.style.cursor = "pointer";
   container.appendChild(section);
 
   try {
-    const response = await fetch("./data/votes.json");
+    const sessionCode = String(bill.bill_id).substring(0, 8);
+const folderName =
+  sessionCode === "20252026" ? "2025-2026" :
+  sessionCode === "20272028" ? "2027-2028" :
+  null;
+
+if (!folderName) {
+  throw new Error("This legislative session is not supported yet.");
+}
+
+const response = await fetch(`./data/${folderName}/votes.json`);
 
     if (!response.ok) {
       throw new Error("Unable to load voting records.");
@@ -532,7 +552,7 @@ heading.style.cursor = "pointer";
 
     if (shard) {
       const memberResponse = await fetch(
-        "./data/member_votes/" + shard + ".json"
+        `./data/${folderName}/member_votes/${shard}.json`
       );
 
       if (memberResponse.ok) {
