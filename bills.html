@@ -1024,7 +1024,7 @@ recentBills.forEach(bill => {
 // Link to the bill's page on California Policy Tracker
 const internalLink = document.createElement("a");
 internalLink.href =
-  `bill.html?bill=${encodeURIComponent(bill.bill_id || bill.bill_number)}&session=${selectedSession}`;
+  `bill.html?id=${encodeURIComponent(bill.bill_id)}`;
 internalLink.textContent = "View on California Policy Tracker →";
 internalLink.style.display = "block";
 internalLink.style.marginTop = "10px";
