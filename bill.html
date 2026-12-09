@@ -160,6 +160,102 @@ footer {
     gap: 10px;
   }
 }
+    /* MAIN NAVIGATION */
+.main-nav {
+  background: #FFFFFF;
+  padding: 15px 6%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #D8D8D2;
+}
+
+.main-nav a {
+  color: #245B3A;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.main-nav a:hover {
+  color: #B83A3A;
+}
+
+#themeToggle {
+  background: #245B3A;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-left: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* DARK MODE */
+body.dark-mode {
+  background: #151B22;
+  color: #E8EDF2;
+}
+
+body.dark-mode .main-nav,
+body.dark-mode .panel {
+  background: #202A35;
+  border-color: #3A4652;
+}
+
+body.dark-mode .main-nav a {
+  color: #A8D5B5;
+}
+
+body.dark-mode .main-nav a:hover {
+  color: #F08080;
+}
+
+body.dark-mode #billDetails h2,
+body.dark-mode #billDetails h3,
+body.dark-mode #billDetails h4,
+body.dark-mode .label {
+  color: #A8D5B5;
+}
+
+body.dark-mode #billDetails p,
+body.dark-mode #billDetails strong {
+  color: #E8EDF2;
+}
+
+body.dark-mode #billDetails details,
+body.dark-mode #billDetails details div,
+body.dark-mode #billDetails section div {
+  background: #26323E !important;
+  color: #E8EDF2 !important;
+  border-color: #3A4652 !important;
+}
+
+body.dark-mode #billDetails details summary {
+  color: #A8D5B5 !important;
+}
+
+body.dark-mode #billDetails a {
+  color: #F08080 !important;
+}
+
+body.dark-mode #billDetails a[style*="background"] {
+  background: #245B3A !important;
+  color: white !important;
+}
+
+body.dark-mode #billDetails button {
+  background: #26323E !important;
+  color: #E8EDF2 !important;
+  border-color: #526174 !important;
+}
+
+body.dark-mode footer {
+  background: #101820;
+}
   </style>
 </head>
 
@@ -176,11 +272,15 @@ footer {
   </div>
 </header>
   
-<nav>
+<nav class="main-nav">
   <a href="index.html">Home</a>
   <a href="bills.html">Legislation</a>
   <a href="index.html#orders">Executive Orders</a>
   <a href="index.html#about">About</a>
+
+  <button id="themeToggle" type="button">
+    Dark Mode
+  </button>
 </nav>
   
 <main class="panel">
@@ -697,6 +797,31 @@ function classifyTopic(bill) {
 
 loadBill();
 </script>
+<script>
+const themeToggle = document.getElementById("themeToggle");
 
+function updateThemeButton() {
+  const isDark = document.body.classList.contains("dark-mode");
+  themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+const savedTheme = localStorage.getItem("cpt-theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("dark-mode");
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+
+  const isDark = document.body.classList.contains("dark-mode");
+
+  localStorage.setItem("cpt-theme", isDark ? "dark" : "light");
+
+  updateThemeButton();
+});
+</script>
 </body>
 </html>
