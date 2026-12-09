@@ -1021,16 +1021,26 @@ recentBills.forEach(bill => {
 
   card.append(heading, status, action, date);
 
-  if (bill.url) {
-    const link = document.createElement("a");
-    link.href = bill.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "View official bill →";
-    card.appendChild(link);
-  }
+// Link to the bill's page on California Policy Tracker
+const internalLink = document.createElement("a");
+internalLink.href =
+  `bill.html?bill=${encodeURIComponent(bill.bill_id || bill.bill_number)}&session=${selectedSession}`;
+internalLink.textContent = "View on California Policy Tracker →";
+internalLink.style.display = "block";
+internalLink.style.marginTop = "10px";
+card.appendChild(internalLink);
 
-  recentContainer.appendChild(card);
+// Link to the official California Legislature bill page
+if (bill.url) {
+  const officialLink = document.createElement("a");
+  officialLink.href = bill.url;
+  officialLink.target = "_blank";
+  officialLink.rel = "noopener noreferrer";
+  officialLink.textContent = "View Official Bill →";
+  officialLink.style.display = "block";
+  officialLink.style.marginTop = "8px";
+  card.appendChild(officialLink);
+}
 }); 
 // Update statistics dashboard
 document.getElementById("totalBills").textContent = bills.length;
