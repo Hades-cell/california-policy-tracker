@@ -485,68 +485,94 @@ actionSection.appendChild(actionDate);
 
 container.appendChild(actionSection);
 
-// Add bill milestone timeline
+
+// Add complete legislative action timeline
 const timelineSection = document.createElement("section");
 timelineSection.style.marginTop = "30px";
 
 const timelineHeading = document.createElement("h2");
-timelineHeading.textContent = "Bill Milestones";
+timelineHeading.textContent = "Bill Timeline";
 
 const timelineNote = document.createElement("p");
 timelineNote.textContent =
-  "Key recorded milestones. This is not a complete legislative history.";
+  "Chronological history of recorded legislative actions.";
 timelineNote.style.color = "#64748b";
 timelineNote.style.fontSize = "14px";
 
 timelineSection.appendChild(timelineHeading);
 timelineSection.appendChild(timelineNote);
 
-// Timeline entries
-const milestones = [
-  {
-    title: "Bill Introduced",
-    date: bill.date || "Date not available",
-    description: "The bill's recorded introduction date."
-  },
-  {
-    title: "Latest Recorded Action",
-    date: bill.last_action_date || "Date not available",
-    description: bill.last_action || "No action information available."
-  },
-  {
-    title: "Current Status",
-    date: "Current recorded status",
-    description: bill.status || "Status not available."
-  }
-];
-
-milestones.forEach((milestone, index) => {
-  const item = document.createElement("div");
-  item.style.padding = "16px";
-  item.style.marginTop = "12px";
-  item.style.borderLeft = "4px solid #245a91";
-  item.style.background = "#f1f5f9";
-  item.style.borderRadius = "6px";
-
-  const title = document.createElement("h3");
-  title.textContent = milestone.title;
-  title.style.margin = "0 0 8px 0";
-
-  const date = document.createElement("strong");
-  date.textContent = milestone.date;
-
-  const description = document.createElement("p");
-  description.textContent = milestone.description;
-  description.style.marginBottom = "0";
-
-  item.appendChild(title);
-  item.appendChild(date);
-  item.appendChild(description);
-
-  timelineSection.appendChild(item);
-});
-
 container.appendChild(timelineSection);
+
+try {
+  const actionsResponse = await fetch(
+    `./data/${folderName}/actions.json`
+  );
+
+  if (!actionsResponse.ok) {
+    throw new Error("Actions database unavailable.");
+  }
+
+  const actionsData = await actionsResponse.json();
+
+  const billActions = (actionsData.actions || [])
+    .filter(action =>
+      String(action.bill_id) === String(bill.bill_id)
+    )
+    .sort((a, b) => Number(a.seq) - Number(b.seq));
+
+  if (billActions.length === 0) {
+    const message = document.createElement("p");
+    message.textContent =
+      "No recorded legislative actions were found for this bill.";
+    timelineSection.appendChild(message);
+  } else {
+    billActions.forEach(action => {
+      const item = document.createElement("div");
+      item.style.padding = "16px";
+      item.style.marginTop = "12px";
+      item.style.borderLeft = "4px solid #245B3A";
+      item.style.background = "#f1f5f9";
+      item.style.borderRadius = "6px";
+
+      const title = document.createElement("h3");
+      title.textContent = action.action || "Legislative action";
+
+      const date = document.createElement("strong");
+      date.textContent = action.date || "Date not available";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Chamber: " + (action.house || "Not available") +
+        " | Location: " + (action.location || "Not available");
+
+      const status = document.createElement("p");
+      status.textContent =
+        "Status after action: " +
+        (action.status_after || "Not available");
+
+      item.appendChild(title);
+      item.appendChild(date);
+      item.appendChild(details);
+      item.appendChild(status);
+
+      if (action.committee) {
+        const committee = document.createElement("p");
+        committee.textContent = "Committee: " + action.committee;
+        item.appendChild(committee);
+      }
+
+      timelineSection.appendChild(item);
+    });
+  }
+} catch (error) {
+  const message = document.createElement("p");
+  message.textContent =
+    "The legislative action timeline could not be loaded: " +
+    error.message;
+  timelineSection.appendChild(message);
+}
+
     
 // Add bill information heading
 const infoHeading = document.createElement("h2");
