@@ -19,6 +19,10 @@ SESSIONS = ["2025-2026", "2027-2028"]
 def download_table(path):
     url = BASE_URL + path
     response = requests.get(url, timeout=180)
+
+    if response.status_code == 404:
+        return None
+
     response.raise_for_status()
     return pd.read_parquet(BytesIO(response.content))
 
@@ -47,12 +51,34 @@ def get_shard(bill_id):
     ).hexdigest()[:1]
 
 
-def main():
-    DATA_DIR.mkdir(exist_ok=True)
-    SHARD_DIR.mkdir(exist_ok=True)
+def import_session(session):
+    data_dir = Path("data") / session
+    shard_dir = data_dir / "member_votes"
 
-    print("Downloading bill records...")
-    bills_df = download_table(f"bills/{SESSION}.parquet")
+    print(f"\nChecking session {session}...")
+
+    # Check all three source files before importing.
+    source_paths = [
+        f"bills/{session}.parquet",
+        f"votes/{session}.parquet",
+        f"member_votes/{session}.parquet"
+    ]
+
+    tables = {}
+
+    for path in source_paths:
+        table = download_table(path)
+
+        if table is None:
+            print(f"Source not available: {path}")
+            print(f"Skipping session {session}.")
+            return
+
+        tables[path.split("/")[0]] = table
+
+    bills_df = tables["bills"]
+    votes_df = tables["votes"]
+    members_df = tables["member_votes"]
 
     bill_columns = [
         "session",
@@ -72,14 +98,6 @@ def main():
 
     bills_df = bills_df[bill_columns].fillna("")
     bills = records_from_dataframe(bills_df)
-
-    print("Downloading roll-call votes...")
-    votes_df = download_table(f"votes/{SESSION}.parquet")
-
-    print("Downloading individual legislator votes...")
-    members_df = download_table(
-        f"member_votes/{SESSION}.parquet"
-    )
 
     vote_columns = [
         "vote_id",
@@ -112,7 +130,10 @@ def main():
     members_df = members_df[member_columns].fillna("")
     members = records_from_dataframe(members_df)
 
-    print("Preparing vote files...")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    shard_dir.mkdir(parents=True, exist_ok=True)
+
+    print(f"Preparing vote files for {session}...")
 
     for vote in votes:
         vote["member_votes_shard"] = get_shard(
@@ -120,9 +141,9 @@ def main():
         )
 
     save_json(
-        DATA_DIR / "votes.json",
+        data_dir / "votes.json",
         {
-            "session": SESSION,
+            "session": session,
             "votes": votes
         }
     )
@@ -135,15 +156,15 @@ def main():
 
     for shard, records in shards.items():
         save_json(
-            SHARD_DIR / f"{shard}.json",
+            shard_dir / f"{shard}.json",
             {
-                "session": SESSION,
+                "session": session,
                 "member_votes": records
             }
         )
 
     save_json(
-        DATA_DIR / "bills.json",
+        data_dir / "bills.json",
         {
             "last_updated": datetime.now(
                 timezone.utc
@@ -153,15 +174,21 @@ def main():
                 "California Bills dataset"
             ),
             "license": "CC0 1.0",
-            "session": SESSION,
+            "session": session,
             "bills": bills
         }
     )
 
-    print(f"Successfully imported {len(bills)} bills.")
-    print(f"Successfully imported {len(votes)} roll-call votes.")
-    print(f"Successfully imported {len(members)} individual votes.")
-    print("Vote data saved separately in 16 smaller files.")
+    print(f"Imported {len(bills)} bills for {session}.")
+    print(f"Imported {len(votes)} roll-call votes.")
+    print(f"Imported {len(members)} individual votes.")
+
+
+def main():
+    for session in SESSIONS:
+        import_session(session)
+
+    print("\nSession import process finished.")
 
 
 if __name__ == "__main__":
