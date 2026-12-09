@@ -200,6 +200,53 @@ body.dark-mode .notice {
 #themeToggle:hover {
   background: #19452B;
 }   
+    
+.main-nav {
+  background: #FFFFFF;
+  padding: 15px 7%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #D8D8D2;
+}
+
+.main-nav a {
+  color: #245B3A;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.main-nav a:hover {
+  color: #B83A3A;
+}
+
+#themeToggle {
+  background: #245B3A;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-left: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#themeToggle:hover {
+  background: #19452B;
+}
+
+body.dark-mode .main-nav {
+  background: #202A35;
+  border-color: #3A4652;
+}
+
+body.dark-mode .main-nav a {
+  color: #A8D5B5;
+}
+    
   </style>
 </head>
 <body>
@@ -215,15 +262,15 @@ body.dark-mode .notice {
   </div>
 </header>
 
-<nav>
+<nav class="main-nav">
   <a href="index.html">Home</a>
   <a href="bills.html">Legislation</a>
-  <a href="#orders">Executive Orders</a>
-  <a href="#about">About</
+  <a href="index.html#executive-orders">Executive Orders</a>
+  <a href="index.html#about">About</a>
+
   <button id="themeToggle" type="button">
-  Dark Mode
+    Dark Mode
   </button>
-  align-items: center;
 </nav>
 
 <section class="hero">
