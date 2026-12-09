@@ -180,14 +180,14 @@ def import_session(session):
         }
     )
 
-save_json(
-    data_dir / "actions.json",
-    {
-        "session": session,
-        "actions": actions
-    }
-)
-    
+    save_json(
+        data_dir / "actions.json",
+        {
+            "session": session,
+            "actions": actions
+        }
+    )
+
     shards = {key: [] for key in "0123456789abcdef"}
 
     for member in members:
