@@ -14,7 +14,7 @@ BASE_URL = (
 )
 
 SESSION = "2025-2026"
-DATA_DIR = Path("data")
+DATA_DIR = Path("data") / SESSION
 SHARD_DIR = DATA_DIR / "member_votes"
 
 
