@@ -256,6 +256,62 @@ body.dark-mode #billDetails button {
 body.dark-mode footer {
   background: #101820;
 }
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  .main-nav {
+    padding: 12px 4%;
+    gap: 12px;
+  }
+
+  .main-nav a {
+    font-size: 13px;
+  }
+
+  #themeToggle {
+    margin-left: 0;
+    padding: 10px 12px;
+  }
+
+  #billDetails {
+    width: 94%;
+    margin: 12px auto;
+    overflow-wrap: anywhere;
+  }
+
+  #billDetails h2 {
+    font-size: 21px;
+  }
+
+  #billDetails h3 {
+    font-size: 18px;
+  }
+
+  #billDetails button,
+  #billDetails a {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #billDetails button {
+    min-height: 44px;
+  }
+
+  #billDetails table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  footer {
+    padding: 20px 12px;
+    font-size: 13px;
+  }
+}
+    
   </style>
 </head>
 
