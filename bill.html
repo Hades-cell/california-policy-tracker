@@ -7,6 +7,7 @@
   <title>Bill Details | California Policy Tracker</title>
 
   <style>
+
 * {
   box-sizing: border-box;
 }
@@ -14,14 +15,15 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f4f6f9;
-  color: #1d2939;
+  background: #F3F1EB;
+  color: #202A35;
 }
 
 header {
-  background: #142d4e;
+  background: #202A35;
   color: white;
   padding: 22px 6%;
+  border-bottom: 5px solid #B83A3A;
 }
 
 header h1 {
@@ -29,8 +31,8 @@ header h1 {
   font-size: 24px;
 }
 
-header p {
-  color: #d3dfed;
+header p, .tagline {
+  color: #E4E8E2;
   font-size: 13px;
 }
 
@@ -40,12 +42,17 @@ nav {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
+  border-bottom: 1px solid #D8D8D2;
 }
 
 nav a {
-  color: #18395e;
+  color: #245B3A;
   text-decoration: none;
   font-weight: bold;
+}
+
+nav a:hover {
+  color: #B83A3A;
 }
 
 main {
@@ -56,44 +63,67 @@ main {
 
 .panel {
   background: white;
-  border: 1px solid #e0e5eb;
+  border: 1px solid #DDDCD5;
   border-radius: 10px;
   padding: 22px;
-  margin: 20px 0;
+  margin: 20px auto;
+}
+
+#billDetails h2 {
+  color: #245B3A;
+}
+
+#billDetails h3,
+#billDetails h4 {
+  color: #245B3A;
+}
+
+#billDetails p {
+  line-height: 1.6;
 }
 
 .detail {
   padding: 15px 0;
-  border-bottom: 1px solid #e0e5eb;
+  border-bottom: 1px solid #DDDCD5;
   line-height: 1.6;
 }
 
 .label {
   font-weight: bold;
-  color: #142d4e;
+  color: #245B3A;
 }
 
 a {
-  color: #245a91;
+  color: #B83A3A;
+}
+
+a:hover {
+  color: #872727;
+}
+
+#billDetails details {
+  background: #F8F8F4 !important;
+  border: 1px solid #DDDCD5;
+  border-radius: 10px;
+}
+
+#billDetails details summary {
+  color: #245B3A;
+}
+
+#billDetails details div {
+  border-color: #DDDCD5;
 }
 
 footer {
-  background: #142d4e;
+  background: #202A35;
+  border-top: 5px solid #245B3A;
   color: white;
   padding: 25px 6%;
   font-size: 13px;
 }
 
-@media (max-width: 600px) {
-  main {
-    padding: 20px 4%;
-  }
-
-  .panel {
-    padding: 16px;
-  }
-}
-    .brand-container {
+.brand-container {
   display: flex;
   align-items: center;
   gap: 15px;
@@ -113,6 +143,14 @@ footer {
 }
 
 @media (max-width: 600px) {
+  main {
+    padding: 20px 4%;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
   .site-logo {
     width: 70px;
     height: 70px;
