@@ -1039,9 +1039,12 @@ if (bill.url) {
   officialLink.textContent = "View Official Bill →";
   officialLink.style.display = "block";
   officialLink.style.marginTop = "8px";
-  card.appendChild(officialLink);
+    card.appendChild(officialLink);
 }
-}); 
+
+recentContainer.appendChild(card);
+
+});
 // Update statistics dashboard
 document.getElementById("totalBills").textContent = bills.length;
 
