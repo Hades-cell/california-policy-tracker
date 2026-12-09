@@ -13,9 +13,7 @@ BASE_URL = (
     "chrissoria/california-bills/resolve/main/data/"
 )
 
-SESSION = "2025-2026"
-DATA_DIR = Path("data") / SESSION
-SHARD_DIR = DATA_DIR / "member_votes"
+SESSIONS = ["2025-2026", "2027-2028"]
 
 
 def download_table(path):
