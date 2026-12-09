@@ -543,6 +543,16 @@ try {
       item.style.background = "#f1f5f9";
       item.style.borderRadius = "6px";
 
+const sequence = document.createElement("span");
+sequence.textContent = "Action #" + action.seq;
+sequence.style.display = "inline-block";
+sequence.style.marginBottom = "8px";
+sequence.style.fontSize = "12px";
+sequence.style.fontWeight = "bold";
+sequence.style.color = "#245B3A";
+
+item.appendChild(sequence);
+      
       const title = document.createElement("h3");
       title.textContent = action.action || "Legislative action";
 
