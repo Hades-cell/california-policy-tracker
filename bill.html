@@ -487,11 +487,19 @@ container.appendChild(actionSection);
 
 
 // Add complete legislative action timeline
-const timelineSection = document.createElement("section");
+const timelineSection = document.createElement("details");
+timelineSection.open = false;
+timelineSection.style.marginTop = "30px";
+timelineSection.style.padding = "20px";
+timelineSection.style.border = "1px solid #DDDCD5";
+timelineSection.style.borderRadius = "10px";
 timelineSection.style.marginTop = "30px";
 
-const timelineHeading = document.createElement("h2");
+const timelineHeading = document.createElement("summary");
 timelineHeading.textContent = "Bill Timeline";
+timelineHeading.style.fontSize = "1.25rem";
+timelineHeading.style.fontWeight = "bold";
+timelineHeading.style.cursor = "pointer";
 
 const timelineNote = document.createElement("p");
 timelineNote.textContent =
