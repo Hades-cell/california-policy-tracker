@@ -552,6 +552,16 @@ sequence.style.fontWeight = "bold";
 sequence.style.color = "#245B3A";
 
 item.appendChild(sequence);
+
+const actionDate = document.createElement("p");
+actionDate.textContent = action.date
+  ? new Date(action.date + "T00:00:00").toLocaleDateString()
+  : "Date unavailable";
+actionDate.style.fontSize = "13px";
+actionDate.style.color = "#777";
+actionDate.style.margin = "0 0 6px";
+
+item.appendChild(actionDate);
       
       const title = document.createElement("h3");
       title.textContent = action.action || "Legislative action";
