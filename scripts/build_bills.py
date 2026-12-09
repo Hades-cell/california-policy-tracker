@@ -59,15 +59,15 @@ def import_session(session):
 
     # Check all three source files before importing.
     source_paths = [
-    f"bills/{session}.parquet",
-    f"votes/{session}.parquet",
-    f"member_votes/{session}.parquet",
-    f"actions/{session}.parquet"
+        f"bills/{session}.parquet",
+        f"votes/{session}.parquet",
+        f"member_votes/{session}.parquet",
+        f"actions/{session}.parquet"
     ]
 
     tables = {}
 
-        for path in source_paths:
+    for path in source_paths:
         table = download_table(path)
 
         if table is None:
