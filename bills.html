@@ -334,7 +334,19 @@ footer {
   <h2>California Bill Tracker</h2>
   <p id="dataStatus">Loading legislative data...</p>
   <p id="billCount">Checking bill records...</p>
- 
+
+<label for="sessionSelectTracker">
+  Select Legislative Session:
+</label>
+
+<select id="sessionSelectTracker"
+  style="width:100%;padding:13px;margin:8px 0;">
+
+  <option value="20252026">2025–2026</option>
+  <option value="20272028">2027–2028</option>
+
+</select>
+  
 <select id="statusFilter">
   <option value="">All statuses</option>
 </select>
@@ -828,6 +840,8 @@ displayBills();
 }
   
 const sessionSelect = document.getElementById("sessionSelect");
+const trackerSessionSelect =
+  document.getElementById("sessionSelectTracker");
 
 const savedSession = sessionStorage.getItem("selectedSession");
 
@@ -835,9 +849,19 @@ if (savedSession) {
   sessionSelect.value = savedSession;
 }
 
-sessionSelect.addEventListener("change", () => {
-  sessionStorage.setItem("selectedSession", sessionSelect.value);
+trackerSessionSelect.value = sessionSelect.value;
+
+function changeSession(newSession) {
+  sessionStorage.setItem("selectedSession", newSession);
   location.reload();
+}
+
+sessionSelect.addEventListener("change", () => {
+  changeSession(sessionSelect.value);
+});
+
+trackerSessionSelect.addEventListener("change", () => {
+  changeSession(trackerSessionSelect.value);
 });
   
 loadBillData();
