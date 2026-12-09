@@ -802,7 +802,7 @@ const themeToggle = document.getElementById("themeToggle");
 
 function updateThemeButton() {
   const isDark = document.body.classList.contains("dark-mode");
-  themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+  themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
 }
 
 const savedTheme = localStorage.getItem("cpt-theme");
