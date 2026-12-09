@@ -702,8 +702,10 @@ pagination.appendChild(nextButton);
   }
 
   try {
-    const response = await fetch("./data/bills.json");
-
+    const selectedSession = document.getElementById("sessionSelect").value;
+const folderName = selectedSession.slice(0, 4) + "-" + selectedSession.slice(4);
+const response = await fetch(`./data/${folderName}/bills.json`);
+    
     if (!response.ok) {
       throw new Error("Could not find bills.json");
     }
