@@ -59,22 +59,30 @@ def import_session(session):
 
     # Check all three source files before importing.
     source_paths = [
-        f"bills/{session}.parquet",
-        f"votes/{session}.parquet",
-        f"member_votes/{session}.parquet"
+    f"bills/{session}.parquet",
+    f"votes/{session}.parquet",
+    f"member_votes/{session}.parquet",
+    f"actions/{session}.parquet"
     ]
 
     tables = {}
 
     for path in source_paths:
-        table = download_table(path)
+    table = download_table(path)
 
-        if table is None:
-            print(f"Source not available: {path}")
-            print(f"Skipping session {session}.")
-            return
+    if table is None:
+        source_name = path.split("/")[0]
 
-        tables[path.split("/")[0]] = table
+        if source_name == "actions":
+            print(f"Actions source not available: {path}")
+            tables[source_name] = None
+            continue
+
+        print(f"Source not available: {path}")
+        print(f"Skipping session {session}.")
+        return
+
+    tables[path.split("/")[0]] = table
 
     bills_df = tables["bills"]
     votes_df = tables["votes"]
@@ -130,6 +138,30 @@ def import_session(session):
     members_df = members_df[member_columns].fillna("")
     members = records_from_dataframe(members_df)
 
+    actions_df = tables["actions"]
+
+    if actions_df is not None:
+        action_columns = [
+            "bill_id",
+            "session",
+            "seq",
+            "date",
+            "action",
+            "action_code",
+            "action_status",
+            "house",
+            "location",
+            "location_detail",
+            "committee_code",
+            "committee",
+            "status_after"
+        ]
+
+        actions_df = actions_df[action_columns].fillna("")
+        actions = records_from_dataframe(actions_df)
+    else:
+        actions = []
+    
     data_dir.mkdir(parents=True, exist_ok=True)
     shard_dir.mkdir(parents=True, exist_ok=True)
 
@@ -148,6 +180,14 @@ def import_session(session):
         }
     )
 
+save_json(
+    data_dir / "actions.json",
+    {
+        "session": session,
+        "actions": actions
+    }
+)
+    
     shards = {key: [] for key in "0123456789abcdef"}
 
     for member in members:
