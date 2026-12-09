@@ -6,48 +6,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Legislation | California Policy Tracker</title>
 <style>
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f4f6f9;
-  color: #1d2939;
+  background: #F3F1EB;
+  color: #202A35;
 }
+
 header {
-  background: #142d4e;
+  background: #202A35;
   color: white;
   padding: 22px 6%;
+  border-bottom: 5px solid #B83A3A;
 }
+
 .brand { font-size: 20px; font-weight: bold; }
-header p { color: #d3dfed; font-size: 13px; }
+
+header p, .tagline {
+  color: #E4E8E2;
+  font-size: 13px;
+}
+
 nav {
   background: white;
   padding: 16px 6%;
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
+  border-bottom: 1px solid #D8D8D2;
 }
-nav a { color: #18395e; text-decoration: none; font-weight: bold; }
-main { padding: 30px 6%; max-width: 1100px; margin: auto; }
-h1 { color: #142d4e; }
-.intro { line-height: 1.7; color: #526174; }
+
+nav a {
+  color: #245B3A;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover { color: #B83A3A; }
+
+main {
+  padding: 30px 6%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+h1, h2 { color: #245B3A; }
+
+.intro {
+  line-height: 1.7;
+  color: #526174;
+}
+
 .panel {
   background: white;
-  border: 1px solid #e0e5eb;
+  border: 1px solid #DDDCD5;
   border-radius: 10px;
   padding: 22px;
   margin: 20px 0;
 }
-input {
+
+input, select {
   width: 100%;
   padding: 14px;
-  border: 1px solid #b9c4d0;
+  border: 1px solid #C8CEC7;
   border-radius: 6px;
   font-size: 16px;
   margin: 10px 0;
+  background: white;
+  color: #202A35;
 }
+
+input:focus, select:focus {
+  outline: 2px solid #245B3A;
+  border-color: #245B3A;
+}
+
 button {
-  background: #18395e;
+  background: #245B3A;
   color: white;
   border: 0;
   padding: 13px 18px;
@@ -55,41 +93,67 @@ button {
   font-size: 15px;
   cursor: pointer;
 }
+
+button:hover { background: #19452B; }
+
+button:disabled {
+  background: #A8B5AA;
+  cursor: not-allowed;
+}
+
 .links {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   gap: 15px;
 }
+
 a.link {
   display: block;
-  color: #245a91;
+  color: #B83A3A;
   font-weight: bold;
   margin-top: 12px;
 }
-.small { font-size: 13px; color: #687789; }
+
+a.link:hover { color: #872727; }
+
+.small {
+  font-size: 13px;
+  color: #68746D;
+}
+
 footer {
-  background: #142d4e;
+  background: #202A35;
+  border-top: 5px solid #245B3A;
   color: white;
   padding: 25px 6%;
   font-size: 13px;
 }
-  .bill-card {
-  background: #f4f6f9;
+
+.bill-card {
+  background: #F8F8F4;
   padding: 15px;
   margin: 12px 0;
   border-radius: 8px;
-  border-left: 4px solid #243b64;
+  border-left: 4px solid #245B3A;
+  border-top: 1px solid #E1E2DA;
+  border-right: 1px solid #E1E2DA;
+  border-bottom: 1px solid #E1E2DA;
 }
 
 .bill-card h3 {
   margin-top: 0;
+  color: #245B3A;
+}
+
+.bill-card a {
+  color: #B83A3A;
+  font-weight: bold;
 }
 
 #trackerSearch {
   width: 100%;
   padding: 12px;
   margin: 12px 0;
-  box-sizing: border-box;
 }
 
 .stats-dashboard {
@@ -100,33 +164,34 @@ footer {
 }
 
 .stat-card {
-  background: #ffffff;
-  border: 1px solid #dce3ec;
+  background: #F8F8F4;
+  border: 1px solid #DDDCD5;
+  border-top: 4px solid #245B3A;
   border-radius: 12px;
   padding: 20px;
   text-align: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .stat-card h3 {
-  color: #52647a;
+  color: #68746D;
   font-size: 14px;
   margin-bottom: 10px;
 }
 
 .stat-card p {
-  color: #102b4e;
+  color: #202A35;
   font-size: 30px;
   font-weight: bold;
   margin: 0;
 }
 
-@media (max-width: 700px) {
-  .stats-dashboard {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.status-breakdown {
+  border-top: 1px solid #DDDCD5;
+  padding-top: 15px;
 }
- .brand-container {
+
+.brand-container {
   display: flex;
   align-items: center;
   gap: 15px;
@@ -145,6 +210,12 @@ footer {
   justify-content: center;
 }
 
+@media (max-width: 700px) {
+  .stats-dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
   .site-logo {
     width: 70px;
@@ -154,7 +225,7 @@ footer {
   .brand-container {
     gap: 10px;
   }
-} 
+}
 </style>
 </head>
 <body>
