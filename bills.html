@@ -350,6 +350,17 @@ body.dark-mode .bill-card a {
     Dark Mode
   </button>
 </nav>
+
+<section class="panel" id="recentlyUpdatedSection">
+  <h2>Recently Updated Bills</h2>
+  <p class="intro">
+    The five bills with the most recent recorded action dates.
+  </p>
+
+  <div id="recentlyUpdatedBills">
+    <p class="small">Loading recently updated bills...</p>
+  </div>
+</section>
   
 <main>
   <h1>California Legislation Tracker</h1>
@@ -753,7 +764,7 @@ const searchMatch = searchableText.includes(normalizedQuery);
          chamberMatch &&
          topicMatch;
 });
-
+    
 if (sortValue === "newest") {
   filtered.sort((a, b) =>
     new Date(b.last_action_date || 0) -
@@ -893,6 +904,53 @@ const response = await fetch(`./data/${folderName}/bills.json`);
 
     const data = await response.json();
     bills = data.bills || [];
+   const recentContainer =
+  document.getElementById("recentlyUpdatedBills");
+
+const recentBills = [...bills]
+  .filter(bill => bill.last_action_date)
+  .sort((a, b) =>
+    new Date(b.last_action_date) - new Date(a.last_action_date)
+  )
+  .slice(0, 5);
+
+recentContainer.innerHTML = "";
+
+if (recentBills.length === 0) {
+  recentContainer.textContent = "No recent bill updates available.";
+}
+
+recentBills.forEach(bill => {
+  const card = document.createElement("div");
+  card.className = "bill-card";
+
+  const heading = document.createElement("h3");
+  heading.textContent =
+    `${bill.bill_number || "Bill"} — ${bill.title || "Title unavailable"}`;
+
+  const status = document.createElement("p");
+  status.textContent = "Status: " + (bill.status || "Unavailable");
+
+  const action = document.createElement("p");
+  action.textContent = "Latest action: " +
+    (bill.last_action || "Unavailable");
+
+  const date = document.createElement("p");
+  date.textContent = "Action date: " + bill.last_action_date;
+
+  card.append(heading, status, action, date);
+
+  if (bill.url) {
+    const link = document.createElement("a");
+    link.href = bill.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View official bill →";
+    card.appendChild(link);
+  }
+
+  recentContainer.appendChild(card);
+}); 
 // Update statistics dashboard
 document.getElementById("totalBills").textContent = bills.length;
 
