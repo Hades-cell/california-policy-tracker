@@ -505,10 +505,11 @@ timelineHeading.style.fontWeight = "bold";
 timelineHeading.style.cursor = "pointer";
 
 const timelineNote = document.createElement("p");
-timelineNote.textContent =
-  "Chronological history of recorded legislative actions.";
-timelineNote.style.color = "#64748b";
+    timelineNote.textContent =
+  "Recorded legislative actions, shown in sequence.";
 timelineNote.style.fontSize = "14px";
+timelineNote.style.color = "#666";
+timelineNote.style.marginBottom = "16px";
 
 timelineSection.appendChild(timelineHeading);
 timelineSection.appendChild(timelineNote);
