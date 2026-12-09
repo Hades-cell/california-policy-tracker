@@ -93,16 +93,51 @@ footer {
     padding: 16px;
   }
 }
+    .brand-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.site-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .site-logo {
+    width: 70px;
+    height: 70px;
+  }
+
+  .brand-container {
+    gap: 10px;
+  }
+}
   </style>
 </head>
 
 <body>
 
 <header>
-  <h1>California Policy Tracker</h1>
-  <p>Legislative Bill Details</p>
-</header>
+  <div class="brand-container">
+    <img src="images/cpt-logo.png" alt="California Policy Tracker logo" class="site-logo">
 
+    <div class="brand-text">
+      <div class="brand">CALIFORNIA POLICY TRACKER</div>
+      <div class="tagline">Legislative Bill Details</div>
+    </div>
+  </div>
+</header>
+  
 <nav>
   <a href="index.html">Home</a>
   <a href="bills.html">Legislation</a>
