@@ -226,6 +226,105 @@ footer {
     gap: 10px;
   }
 }
+/* MAIN NAVIGATION */
+.main-nav {
+  background: #FFFFFF;
+  padding: 15px 6%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #D8D8D2;
+}
+
+.main-nav a {
+  color: #245B3A;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.main-nav a:hover {
+  color: #B83A3A;
+}
+
+/* DARK MODE BUTTON */
+#themeToggle {
+  background: #245B3A;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-left: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#themeToggle:hover {
+  background: #19452B;
+}
+/* DARK MODE */
+body.dark-mode {
+  background: #151B22;
+  color: #E8EDF2;
+}
+
+body.dark-mode .main-nav,
+body.dark-mode .panel {
+  background: #202A35;
+  border-color: #3A4652;
+}
+
+body.dark-mode .main-nav a {
+  color: #A8D5B5;
+}
+
+body.dark-mode .main-nav a:hover {
+  color: #F08080;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode .bill-card h3 {
+  color: #A8D5B5;
+}
+
+body.dark-mode .intro,
+body.dark-mode .small {
+  color: #C3CDD6;
+}
+
+body.dark-mode .bill-card,
+body.dark-mode .stat-card {
+  background: #26323E;
+  border-color: #3A4652;
+}
+
+body.dark-mode .stat-card p {
+  color: #E8EDF2;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+  background: #26323E;
+  color: #E8EDF2;
+  border-color: #526174;
+}
+
+body.dark-mode .status-breakdown {
+  border-color: #3A4652;
+}
+
+body.dark-mode footer {
+  background: #101820;
+}
+
+body.dark-mode a.link,
+body.dark-mode .bill-card a {
+  color: #F08080;
+} 
 </style>
 </head>
 <body>
@@ -241,13 +340,17 @@ footer {
   </div>
 </header>
 
-<nav>
+<nav class="main-nav">
   <a href="index.html">Home</a>
   <a href="bills.html">Legislation</a>
   <a href="index.html#orders">Executive Orders</a>
   <a href="index.html#about">About</a>
-</nav>
 
+  <button id="themeToggle" type="button">
+    Dark Mode
+  </button>
+</nav>
+  
 <main>
   <h1>California Legislation Tracker</h1>
 
