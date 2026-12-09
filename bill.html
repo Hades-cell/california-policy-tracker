@@ -571,9 +571,10 @@ item.appendChild(actionDate);
       title.textContent = action.action || "Legislative action";
 
       const details = document.createElement("p");
-      details.textContent =
-        "Chamber: " + (action.house || "Not available") +
-        " | Location: " + (action.location || "Not available");
+details.textContent =
+  "Chamber: " + (action.house || "Not available") +
+  " | Location: " + (action.location || "Not available") +
+  " | Action Code: " + (action.action_code || "Not available");
 
       const status = document.createElement("p");
       status.textContent =
