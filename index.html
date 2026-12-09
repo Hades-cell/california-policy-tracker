@@ -219,7 +219,7 @@ body.dark-mode .notice {
   <a href="#about">About</
   
   <button id="themeToggle" type="button">
-  🌙 Dark Mode
+  Dark Mode
   </button>
 </nav>
 
@@ -276,5 +276,26 @@ body.dark-mode .notice {
   Not affiliated with the State of California.
 </footer>
 
+<script>
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = localStorage.getItem("cpt-theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("dark-mode");
+  themeToggle.textContent = "Light Mode";
+}
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+
+  const isDark = document.body.classList.contains("dark-mode");
+
+  themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+
+  localStorage.setItem("cpt-theme", isDark ? "dark" : "light");
+});
+</script>
+  
 </body>
 </html>
