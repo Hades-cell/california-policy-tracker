@@ -570,9 +570,6 @@ item.appendChild(actionDate);
       const title = document.createElement("h3");
       title.textContent = action.action || "Legislative action";
 
-      const date = document.createElement("strong");
-      date.textContent = action.date || "Date not available";
-
       const details = document.createElement("p");
       details.textContent =
         "Chamber: " + (action.house || "Not available") +
@@ -584,7 +581,6 @@ item.appendChild(actionDate);
         (action.status_after || "Not available");
 
       item.appendChild(title);
-      item.appendChild(date);
       item.appendChild(details);
       item.appendChild(status);
 
