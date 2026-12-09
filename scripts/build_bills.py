@@ -67,23 +67,23 @@ def import_session(session):
 
     tables = {}
 
-    for path in source_paths:
-    table = download_table(path)
+        for path in source_paths:
+        table = download_table(path)
 
-    if table is None:
-        source_name = path.split("/")[0]
+        if table is None:
+            source_name = path.split("/")[0]
 
-        if source_name == "actions":
-            print(f"Actions source not available: {path}")
-            tables[source_name] = None
-            continue
+            if source_name == "actions":
+                print(f"Actions source not available: {path}")
+                tables[source_name] = None
+                continue
 
-        print(f"Source not available: {path}")
-        print(f"Skipping session {session}.")
-        return
+            print(f"Source not available: {path}")
+            print(f"Skipping session {session}.")
+            return
 
-    tables[path.split("/")[0]] = table
-
+        tables[path.split("/")[0]] = table
+            
     bills_df = tables["bills"]
     votes_df = tables["votes"]
     members_df = tables["member_votes"]
