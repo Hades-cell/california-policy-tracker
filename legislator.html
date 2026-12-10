@@ -1,1 +1,257 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legislator Profile | California Policy Tracker</title>
+
+    <style>
+        .profile-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #245B3A;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background: #F3F1EB;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #ddd;
+        }
+
+        .profile-section {
+            margin-top: 25px;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .profile-section h2 {
+            margin-top: 0;
+        }
+
+        .profile-information {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .information-item {
+            padding: 12px;
+            background: #F3F1EB;
+            border-radius: 7px;
+        }
+
+        .information-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .profile-placeholder {
+            color: #777;
+        }
+
+        body.dark-mode .profile-header,
+        body.dark-mode .information-item {
+            background: #2b3541;
+        }
+
+        body.dark-mode .profile-section {
+            border-color: #46515d;
+        }
+
+        @media (max-width: 600px) {
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .profile-photo {
+                width: 150px;
+                height: 185px;
+            }
+
+            .profile-information {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>California Policy Tracker</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="bills.html">Legislation</a>
+            <a href="legislators.html">Legislators</a>
+            <button id="themeToggle">Dark Mode</button>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+
+        <a href="legislators.html" class="back-link">
+            ← Back to Legislator Directory
+        </a>
+
+        <section class="profile-header">
+            <img
+                src=""
+                alt="Legislator portrait"
+                class="profile-photo"
+                id="legislatorPhoto"
+            >
+
+            <div>
+                <h1 id="legislatorName">Legislator Name</h1>
+                <p id="legislatorParty">Political Party</p>
+                <p id="legislatorPosition">
+                    California State Legislature
+                </p>
+                <p id="legislatorStatus">Legislator Status</p>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>Legislator Information</h2>
+
+            <div class="profile-information">
+                <div class="information-item">
+                    <strong>Full Name</strong>
+                    <span id="fullName">—</span>
+                </div>
+
+                <div class="information-item">
+                    <strong>Political Party</strong>
+                    <span id="party">—</span>
+                </div>
+
+                <div class="information-item">
+                    <strong>Chamber</strong>
+                    <span id="chamber">—</span>
+                </div>
+
+                <div class="information-item">
+                    <strong>District</strong>
+                    <span id="district">—</span>
+                </div>
+
+                <div class="information-item">
+                    <strong>First Elected</strong>
+                    <span id="firstElected">—</span>
+                </div>
+
+                <div class="information-item">
+                    <strong>Service Began</strong>
+                    <span id="serviceBegan">—</span>
+                </div>
+
+                <div class="information-item">
+                    <strong>Current Status</strong>
+                    <span id="currentStatus">—</span>
+                </div>
+
+                <div class="information-item">
+                    <strong>Current Session</strong>
+                    <span id="currentSession">—</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>Biography</h2>
+            <p id="biography" class="profile-placeholder">
+                Biography information will appear here.
+            </p>
+        </section>
+
+        <section class="profile-section">
+            <h2>Legislative Service History</h2>
+            <div id="serviceHistory">
+                <p class="profile-placeholder">
+                    Legislative service history will appear here.
+                </p>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>Committee Memberships</h2>
+            <div id="committees">
+                <p class="profile-placeholder">
+                    Committee information will appear here.
+                </p>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>Legislation</h2>
+            <div id="legislation">
+                <p class="profile-placeholder">
+                    Sponsored and co-authored legislation will appear here.
+                </p>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>Voting Record</h2>
+            <div id="votingRecord">
+                <p class="profile-placeholder">
+                    Recorded voting information will appear here.
+                </p>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>Contact and Official Resources</h2>
+            <div id="contactInformation">
+                <p class="profile-placeholder">
+                    Official contact information will appear here.
+                </p>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>Sources and Data</h2>
+            <div id="sources">
+                <p class="profile-placeholder">
+                    Official sources and verification dates will appear here.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            California Policy Tracker is an independent,
+            nonpartisan civic information project.
+            Not affiliated with the State of California.
+        </p>
+    </footer>
+
+</body>
+</html>
+
