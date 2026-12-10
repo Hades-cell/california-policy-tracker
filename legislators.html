@@ -330,15 +330,7 @@ searchInput.addEventListener("input", () => {
 document.getElementById("senateCount").textContent =
     senateData.legislators.filter(person => person.serving_in_session).length;
         
-        grid.innerHTML = "";
-
         legislators.sort((a, b) => a.name.localeCompare(b.name));
-
-        legislators.forEach(legislator => {
-            const card = document.createElement("div");
-            card.className = "legislator-card";
-
-            legislators.sort((a, b) => a.name.localeCompare(b.name));
 displayLegislators(legislators);
         });
 
