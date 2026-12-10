@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4
+        run: pip install requests pandas pyarrow
 
       - name: Import legislator rosters
         run: python scripts/update_legislators.py
