@@ -1,1 +1,256 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legislators | California Policy Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-header {
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin-bottom: 10px;
+        }
+
+        .directory-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .directory-intro {
+            margin-bottom: 25px;
+        }
+
+        .directory-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            border-radius: 10px;
+            background: #F3F1EB;
+            text-align: center;
+        }
+
+        .stat-card h2 {
+            margin: 0 0 5px;
+        }
+
+        .directory-controls {
+            padding: 20px;
+            border-radius: 10px;
+            background: #F3F1EB;
+            margin-bottom: 30px;
+        }
+
+        .directory-controls input,
+        .directory-controls select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .legislator-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            background: white;
+        }
+
+        .legislator-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 7px;
+            background: #eee;
+        }
+
+        .legislator-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .legislator-card a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #245B3A;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .legislator-card a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 800px) {
+            .directory-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .directory-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .directory-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        body.dark-mode .stat-card,
+        body.dark-mode .directory-controls {
+            background: #2b3541;
+        }
+
+        body.dark-mode .legislator-card {
+            background: #202a35;
+            border-color: #46515d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>California Policy Tracker</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="bills.html">Legislation</a>
+            <a href="legislators.html">Legislators</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>California Legislators</h1>
+            <p>Explore current and former members of the California State Legislature.</p>
+        </section>
+
+        <div class="directory-container">
+
+            <section class="directory-intro">
+                <h2>Legislator Directory</h2>
+                <p>
+                    Search and explore California's elected state senators
+                    and assemblymembers, including their legislative
+                    service history.
+                </p>
+            </section>
+
+            <section class="directory-stats">
+                <div class="stat-card">
+                    <h2 id="totalLegislators">—</h2>
+                    <p>Legislators</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="assemblyCount">—</h2>
+                    <p>Assembly</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="senateCount">—</h2>
+                    <p>Senate</p>
+                </div>
+            </section>
+
+            <section class="directory-controls">
+                <h2>Find a Legislator</h2>
+
+                <input
+                    type="text"
+                    id="legislatorSearch"
+                    placeholder="Search by name or district..."
+                >
+
+                <div class="filter-grid">
+                    <select id="statusFilter">
+                        <option value="current">Current Legislators</option>
+                        <option value="former">Former Legislators</option>
+                        <option value="all">All Legislators</option>
+                    </select>
+
+                    <select id="chamberFilter">
+                        <option value="all">All Chambers</option>
+                        <option value="Assembly">Assembly</option>
+                        <option value="Senate">Senate</option>
+                    </select>
+
+                    <select id="partyFilter">
+                        <option value="all">All Parties</option>
+                        <option value="Democratic">Democratic</option>
+                        <option value="Republican">Republican</option>
+                        <option value="Other">Other</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+
+                    <select id="sessionFilter">
+                        <option value="2027-2028">2027–2028</option>
+                        <option value="2025-2026">2025–2026</option>
+                        <option value="historical">Historical Sessions</option>
+                        <option value="all">All Sessions</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="name">Name A–Z</option>
+                        <option value="district">District</option>
+                        <option value="firstElected">First Elected</option>
+                    </select>
+                </div>
+            </section>
+
+            <section>
+                <h2>Legislators</h2>
+
+                <div id="legislatorGrid" class="directory-grid">
+                    <p>Legislator information will appear here.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            California Policy Tracker is an independent,
+            nonpartisan civic information project.
+            Not affiliated with the State of California.
+        </p>
+    </footer>
+
+</body>
+</html>
