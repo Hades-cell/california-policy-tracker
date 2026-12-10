@@ -285,5 +285,66 @@ themeToggle.addEventListener("click", () => {
     themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
 });
 </script>
+    
+<script>
+async function loadLegislators() {
+    const grid = document.getElementById("legislatorGrid");
+
+    try {
+        const [assemblyResponse, senateResponse] = await Promise.all([
+            fetch("data/legislators/2025-2026/assembly.json"),
+            fetch("data/legislators/2025-2026/senate.json")
+        ]);
+
+        if (!assemblyResponse.ok || !senateResponse.ok) {
+            throw new Error("Could not load legislator files.");
+        }
+
+        const assemblyData = await assemblyResponse.json();
+        const senateData = await senateResponse.json();
+
+        const legislators = [
+            ...assemblyData.legislators,
+            ...senateData.legislators
+        ];
+
+        document.getElementById("totalLegislators").textContent =
+            legislators.length;
+
+        document.getElementById("assemblyCount").textContent =
+            assemblyData.legislators.length;
+
+        document.getElementById("senateCount").textContent =
+            senateData.legislators.length;
+
+        grid.innerHTML = "";
+
+        legislators.sort((a, b) => a.name.localeCompare(b.name));
+
+        legislators.forEach(legislator => {
+            const card = document.createElement("div");
+            card.className = "legislator-card";
+
+            card.innerHTML = `
+                <h3>${legislator.name}</h3>
+                <p>${legislator.party || "Party unknown"}</p>
+                <p>${legislator.chamber} · District ${legislator.district ?? "N/A"}</p>
+                <a href="legislator.html?id=${encodeURIComponent(legislator.id)}">
+                    View Profile
+                </a>
+            `;
+
+            grid.appendChild(card);
+        });
+
+    } catch (error) {
+        grid.textContent =
+            "Unable to load legislator information. Please try again later.";
+        console.error(error);
+    }
+}
+
+loadLegislators();
+</script>
 </body>
 </html>
