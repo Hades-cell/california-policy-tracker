@@ -304,9 +304,9 @@ async function loadLegislators() {
         const senateData = await senateResponse.json();
 
         const legislators = [
-            ...assemblyData.legislators,
-            ...senateData.legislators
-        ];
+    ...assemblyData.legislators,
+    ...senateData.legislators
+].filter(person => person.serving_in_session);
 
 const searchInput = document.getElementById("legislatorSearch");
 
