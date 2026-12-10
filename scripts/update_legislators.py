@@ -51,10 +51,7 @@ def main():
                 "chamber": output_chamber,
                 "district": int(row["district"]),
                 "session": "2025-2026",
-                "status": (
-                    "Current" if bool(row.get("serving", False))
-                    else "Former"
-                )
+                "serving_in_session": bool(row["serving"])
             }
 
             legislators.append(person)
