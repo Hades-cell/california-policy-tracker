@@ -325,10 +325,10 @@ searchInput.addEventListener("input", () => {
             legislators.length;
 
         document.getElementById("assemblyCount").textContent =
-            assemblyData.legislators.length;
-
+    assemblyData.legislators.filter(person => person.serving_in_session).length;
+        
         document.getElementById("senateCount").textContent =
-            senateData.legislators.length;
+    senateData.legislators.filter(person => person.serving_in_session).length;
 
         grid.innerHTML = "";
 
