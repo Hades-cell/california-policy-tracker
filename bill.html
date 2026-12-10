@@ -658,6 +658,10 @@ details.forEach(([label, value]) => {
   item.style.background = "#ffffff";
   item.style.border = "1px solid #dbe2ea";
   item.style.borderRadius = "8px";
+  if (index === 0) {
+  item.style.borderLeftColor = "#B83A3A";
+  item.style.backgroundColor = "#FCEEEE";
+  }
 
   const title = document.createElement("strong");
   title.textContent = label;
