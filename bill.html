@@ -588,10 +588,14 @@ details.textContent =
       item.appendChild(details);
       item.appendChild(status);
 
-      if (action.committee) {
-        const committee = document.createElement("p");
-        committee.textContent = "Committee: " + action.committee;
-        item.appendChild(committee);
+      if (action.committee || action.committee_code) {
+  const committee = document.createElement("p");
+  committee.textContent =
+    "Committee: " + (action.committee || "Not available") +
+    (action.committee_code
+      ? " (" + action.committee_code + ")"
+      : "");
+  item.appendChild(committee);
       }
 
       timelineSection.appendChild(item);
