@@ -310,7 +310,22 @@ body.dark-mode footer {
     font-size: 13px;
   }
 }
-    
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a,
+nav button {
+    margin: 0;
+    vertical-align: middle;
+}
+
+nav button {
+    align-self: center;
+}  
   </style>
 </head>
 
@@ -327,15 +342,11 @@ body.dark-mode footer {
   </div>
 </header>
   
-<nav class="main-nav">
-  <a href="index.html">Home</a>
-  <a href="bills.html">Legislation</a>
-  <a href="index.html#orders">Executive Orders</a>
-  <a href="index.html#about">About</a>
-
-  <button id="themeToggle" type="button">
-    Dark Mode
-  </button>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="bills.html">Legislation</a>
+    <a href="legislators.html">Legislators</a>
+    <button id="themeToggle">Dark Mode</button>
 </nav>
   
 <main class="panel">
