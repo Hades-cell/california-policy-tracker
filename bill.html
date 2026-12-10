@@ -542,7 +542,7 @@ timelineHeading.textContent =
       "No recorded legislative actions were found for this bill.";
     timelineSection.appendChild(message);
   } else {
-    billActions.forEach(action => {
+    billActions.forEach((action, index) => {
       const item = document.createElement("div");
      item.style.padding = "14px";
  item.style.marginBottom = "12px";
@@ -560,6 +560,21 @@ sequence.style.color = "#245B3A";
 
 item.appendChild(sequence);
 
+if (index === 0) {
+  const latestBadge = document.createElement("span");
+  latestBadge.textContent = "LATEST";
+  latestBadge.style.display = "inline-block";
+  latestBadge.style.marginLeft = "10px";
+  latestBadge.style.padding = "3px 8px";
+  latestBadge.style.borderRadius = "12px";
+  latestBadge.style.backgroundColor = "#245B3A";
+  latestBadge.style.color = "#FFFFFF";
+  latestBadge.style.fontSize = "11px";
+  latestBadge.style.fontWeight = "bold";
+
+  item.appendChild(latestBadge);
+}
+      
 const actionDate = document.createElement("p");
 actionDate.textContent = action.date
   ? new Date(action.date + "T00:00:00").toLocaleDateString()
