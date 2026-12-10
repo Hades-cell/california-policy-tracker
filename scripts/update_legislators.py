@@ -49,7 +49,10 @@ def main():
                 "name": str(row["name"]),
                 "party": str(row["party"]),
                 "chamber": output_chamber,
-                "district": int(row["district"]),
+                "district": (
+    None if pd.isna(row["district"])
+    else int(row["district"])
+),
                 "session": "2025-2026",
                 "serving_in_session": bool(row["serving"])
             }
