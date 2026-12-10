@@ -140,6 +140,22 @@
             background: #202a35;
             border-color: #46515d;
         }
+        nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a,
+nav button {
+    margin: 0;
+    vertical-align: middle;
+}
+
+nav button {
+    align-self: center;
+}
     </style>
 </head>
 
@@ -147,11 +163,12 @@
 
     <header>
         <h2>California Policy Tracker</h2>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="bills.html">Legislation</a>
-            <a href="legislators.html">Legislators</a>
-        </nav>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="bills.html">Legislation</a>
+    <a href="legislators.html">Legislators</a>
+    <button id="themeToggle">Dark Mode</button>
+</nav>
     </header>
 
     <main>
