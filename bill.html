@@ -574,6 +574,9 @@ item.appendChild(actionDate);
 details.textContent =
   "Chamber: " + (action.house || "Not available") +
   " | Location: " + (action.location || "Not available") +
+  (action.location_detail
+    ? " (" + action.location_detail + ")"
+    : "") +
   " | Action Code: " + (action.action_code || "Not available");
 
       const status = document.createElement("p");
