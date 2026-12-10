@@ -549,6 +549,10 @@ timelineHeading.textContent =
 item.style.borderLeft = "4px solid #245B3A";
 item.style.backgroundColor = "var(--card-background, #F3F1EB)";
 item.style.borderRadius = "6px";
+if (index === 0) {
+  item.style.borderLeftColor = "#B83A3A";
+  item.style.backgroundColor = "#FCEEEE";
+}
 
 const sequence = document.createElement("span");
 sequence.textContent = "Action #" + action.seq;
@@ -658,9 +662,6 @@ details.forEach(([label, value]) => {
   item.style.background = "#ffffff";
   item.style.border = "1px solid #dbe2ea";
   item.style.borderRadius = "8px";
-  if (index === 0) {
-  item.style.borderLeftColor = "#B83A3A";
-  item.style.backgroundColor = "#FCEEEE";
   }
 
   const title = document.createElement("strong");
