@@ -308,6 +308,19 @@ async function loadLegislators() {
             ...senateData.legislators
         ];
 
+const searchInput = document.getElementById("legislatorSearch");
+
+searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase().trim();
+
+    const filtered = legislators.filter(legislator =>
+        legislator.name.toLowerCase().includes(query) ||
+        String(legislator.district ?? "").includes(query)
+    );
+
+    displayLegislators(filtered);
+});
+        
         document.getElementById("totalLegislators").textContent =
             legislators.length;
 
@@ -344,6 +357,32 @@ async function loadLegislators() {
     }
 }
 
+    function displayLegislators(list) {
+    const grid = document.getElementById("legislatorGrid");
+    grid.innerHTML = "";
+
+    if (list.length === 0) {
+        grid.textContent = "No legislators match your search.";
+        return;
+    }
+
+    list.forEach(legislator => {
+        const card = document.createElement("div");
+        card.className = "legislator-card";
+
+        card.innerHTML = `
+            <h3>${legislator.name}</h3>
+            <p>${legislator.party || "Party unknown"}</p>
+            <p>${legislator.chamber} · District ${legislator.district ?? "N/A"}</p>
+            <a href="legislator.html?id=${encodeURIComponent(legislator.id)}">
+                View Profile
+            </a>
+        `;
+
+        grid.appendChild(card);
+    });
+    }
+    
 loadLegislators();
 </script>
 </body>
