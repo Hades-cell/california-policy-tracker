@@ -307,16 +307,27 @@ async function loadLegislators() {
 
 const searchInput = document.getElementById("legislatorSearch");
 
-searchInput.addEventListener("input", () => {
+function filterLegislators() {
     const query = searchInput.value.toLowerCase().trim();
+    const chamber = document.getElementById("chamberFilter").value;
 
-    const filtered = legislators.filter(legislator =>
-        legislator.name.toLowerCase().includes(query) ||
-        String(legislator.district ?? "").includes(query)
-    );
+    const filtered = legislators.filter(legislator => {
+        const matchesSearch =
+            legislator.name.toLowerCase().includes(query) ||
+            String(legislator.district ?? "").includes(query);
+
+        const matchesChamber =
+            chamber === "all" || legislator.chamber === chamber;
+
+        return matchesSearch && matchesChamber;
+    });
 
     displayLegislators(filtered);
-});
+}
+
+searchInput.addEventListener("input", filterLegislators);
+
+document.getElementById("chamberFilter").addEventListener("change", filterLegislators);
         
         document.getElementById("totalLegislators").textContent =
             legislators.length;
