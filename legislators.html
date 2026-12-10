@@ -332,7 +332,6 @@ document.getElementById("senateCount").textContent =
         
         legislators.sort((a, b) => a.name.localeCompare(b.name));
 displayLegislators(legislators);
-
     } catch (error) {
         grid.textContent =
             "Unable to load legislator information. Please try again later.";
