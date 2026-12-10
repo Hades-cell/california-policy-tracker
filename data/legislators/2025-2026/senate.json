@@ -2,6 +2,367 @@
   "session": "2025-2026",
   "chamber": "Senate",
   "last_updated": null,
-  "source": "California State Senate",
-  "legislators": []
+  "source": "Hugging Face - California Legislature dataset",
+  "legislators": [
+    {
+      "id": "SD01-dahle",
+      "name": "Megan Dahle",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 1,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD02-mcguire",
+      "name": "Mike McGuire",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 2,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD03-cabaldon",
+      "name": "Christopher Cabaldon",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 3,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD04-alvarado-gil",
+      "name": "Marie Alvarado-Gil",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 4,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD05-mcnerney",
+      "name": "Jerry McNerney",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 5,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD06-niello",
+      "name": "Roger W. Niello",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 6,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD07-arregu-n",
+      "name": "Jesse Arreguín",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 7,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD08-ashby",
+      "name": "Angelique V. Ashby",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 8,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD09-grayson",
+      "name": "Timothy S. Grayson",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 9,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD10-wahab",
+      "name": "Aisha Wahab",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 10,
+      "session": "2025-2026",
+      "serving_in_session": false
+    },
+    {
+      "id": "SD11-wiener",
+      "name": "Scott D. Wiener",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 11,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD12-grove",
+      "name": "Shannon Grove",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 12,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD13-becker",
+      "name": "Josh Becker",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 13,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD14-caballero",
+      "name": "Anna M. Caballero",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 14,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD15-cortese",
+      "name": "Dave Cortese",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 15,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD16-hurtado",
+      "name": "Melissa Hurtado",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 16,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD17-laird",
+      "name": "John Laird",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 17,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD18-padilla",
+      "name": "Stephen C. Padilla",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 18,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD19-ochoa-bogh",
+      "name": "Rosilicie Ochoa Bogh",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 19,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD20-menjivar",
+      "name": "Caroline Menjivar",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 20,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD21-lim-n",
+      "name": "Monique Limón",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 21,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD22-rubio",
+      "name": "Susan Rubio",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 22,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD23-valladares",
+      "name": "Suzette Martinez Valladares",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 23,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD24-allen",
+      "name": "Benjamin Allen",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 24,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD25-p-rez",
+      "name": "Sasha Renée Pérez",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 25,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD26-durazo",
+      "name": "Maria Elena Durazo",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 26,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD27-stern",
+      "name": "Henry I. Stern",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 27,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD28-smallwood-cuevas",
+      "name": "Lola Smallwood-Cuevas",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 28,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD29-reyes",
+      "name": "Eloise Gómez Reyes",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 29,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD30-archuleta",
+      "name": "Bob Archuleta",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 30,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD31-cervantes",
+      "name": "Sabrina Cervantes",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 31,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD32-seyarto",
+      "name": "Kelly Seyarto",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 32,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD33-gonzalez",
+      "name": "Lena A. Gonzalez",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 33,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD34-umberg",
+      "name": "Thomas J. Umberg",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 34,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD35-richardson",
+      "name": "Laura Richardson",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 35,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD36-strickland",
+      "name": "Tony Strickland",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 36,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD37-choi",
+      "name": "Steven S. Choi Ph.D.",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 37,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD38-blakespear",
+      "name": "Catherine S. Blakespear",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 38,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD39-weber-pierson",
+      "name": "M.D., Akilah Weber Pierson",
+      "party": "Democratic",
+      "chamber": "Senate",
+      "district": 39,
+      "session": "2025-2026",
+      "serving_in_session": true
+    },
+    {
+      "id": "SD40-jones",
+      "name": "Brian W. Jones",
+      "party": "Republican",
+      "chamber": "Senate",
+      "district": 40,
+      "session": "2025-2026",
+      "serving_in_session": true
+    }
+  ]
 }
