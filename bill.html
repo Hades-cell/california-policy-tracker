@@ -533,6 +533,9 @@ try {
     )
     .sort((a, b) => Number(b.seq) - Number(a.seq));
 
+timelineHeading.textContent =
+  "Bill Timeline (" + billActions.length + " recorded actions)";
+  
   if (billActions.length === 0) {
     const message = document.createElement("p");
     message.textContent =
