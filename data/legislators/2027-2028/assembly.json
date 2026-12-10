@@ -4,5 +4,16 @@
   "chamber": "Assembly",
   "last_updated": null,
   "source": "California State Assembly",
-  "legislators": []
+  "legislators": [
+  {
+    "id": "dawn-addis",
+    "name": "Dawn Addis",
+    "party": "Democratic",
+    "chamber": "Assembly",
+    "district": 30,
+    "session": "2027-2028",
+    "status": "Current",
+    "source_url": "https://www.assembly.ca.gov/assemblymembers"
+  }
+  ]
 }
