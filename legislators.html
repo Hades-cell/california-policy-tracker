@@ -310,6 +310,7 @@ const searchInput = document.getElementById("legislatorSearch");
 function filterLegislators() {
     const query = searchInput.value.toLowerCase().trim();
     const chamber = document.getElementById("chamberFilter").value;
+    const party = document.getElementById("partyFilter").value;
 
     const filtered = legislators.filter(legislator => {
         const matchesSearch =
@@ -319,15 +320,23 @@ function filterLegislators() {
         const matchesChamber =
             chamber === "all" || legislator.chamber === chamber;
 
-        return matchesSearch && matchesChamber;
+        const matchesParty =
+            party === "all" ||
+            (party === "Other"
+                ? !["Democratic", "Republican", "Unknown", ""].includes(legislator.party || "Unknown")
+                : party === "Unknown"
+                    ? !legislator.party
+                    : legislator.party === party);
+
+        return matchesSearch && matchesChamber && matchesParty;
     });
 
     displayLegislators(filtered);
 }
 
 searchInput.addEventListener("input", filterLegislators);
-
 document.getElementById("chamberFilter").addEventListener("change", filterLegislators);
+document.getElementById("partyFilter").addEventListener("change", filterLegislators);
         
         document.getElementById("totalLegislators").textContent =
             legislators.length;
