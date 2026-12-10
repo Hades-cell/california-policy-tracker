@@ -251,7 +251,68 @@
             Not affiliated with the State of California.
         </p>
     </footer>
+<script>
+async function loadLegislatorProfile() {
+    const params = new URLSearchParams(window.location.search);
+    const legislatorId = params.get("id");
 
+    if (!legislatorId) {
+        document.getElementById("legislatorName").textContent =
+            "Legislator not specified";
+        return;
+    }
+
+    try {
+        const files = [
+            "data/legislators/2025-2026/assembly.json",
+            "data/legislators/2025-2026/senate.json"
+        ];
+
+        const responses = await Promise.all(files.map(file => fetch(file)));
+
+        if (responses.some(response => !response.ok)) {
+            throw new Error("Could not load legislator data.");
+        }
+
+        const datasets = await Promise.all(
+            responses.map(response => response.json())
+        );
+
+        const legislators = datasets.flatMap(data => data.legislators);
+        const person = legislators.find(item => item.id === legislatorId);
+
+        if (!person) {
+            document.getElementById("legislatorName").textContent =
+                "Legislator not found";
+            return;
+        }
+
+        document.getElementById("legislatorName").textContent = person.name;
+        document.getElementById("fullName").textContent = person.name;
+        document.getElementById("party").textContent = person.party || "Unknown";
+        document.getElementById("chamber").textContent = person.chamber || "Unknown";
+        document.getElementById("district").textContent =
+            person.district ?? "Not available";
+        document.getElementById("currentSession").textContent = "2025–2026";
+        document.getElementById("currentStatus").textContent =
+            person.serving_in_session ? "Serving during this session" :
+            "Not currently serving in this session";
+        document.getElementById("legislatorParty").textContent =
+            person.party || "Party unknown";
+        document.getElementById("legislatorPosition").textContent =
+            `${person.chamber || "Chamber unknown"} · District ${person.district ?? "N/A"}`;
+        document.getElementById("legislatorStatus").textContent =
+            person.serving_in_session ? "Serving in session" : "Not serving in session";
+
+    } catch (error) {
+        document.getElementById("legislatorName").textContent =
+            "Unable to load legislator profile";
+        console.error(error);
+    }
+}
+
+loadLegislatorProfile();
+</script>
 </body>
 </html>
 
