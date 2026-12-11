@@ -1,19 +1,719 @@
-
 {
   "session": "2027-2028",
   "chamber": "Assembly",
   "last_updated": null,
-  "source": "California State Assembly",
+  "source": "Hugging Face - California Legislature dataset",
   "legislators": [
-  {
-    "id": "dawn-addis",
-    "name": "Dawn Addis",
-    "party": "Democratic",
-    "chamber": "Assembly",
-    "district": 30,
-    "session": "2027-2028",
-    "status": "Current",
-    "source_url": "https://www.assembly.ca.gov/assemblymembers"
-  }
+    {
+      "id": "AD01-hadwick",
+      "name": "Heather Hadwick",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 1,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD02-rogers",
+      "name": "Chris Rogers",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 2,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD03-belza",
+      "name": "Dom Belza",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 3,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD04-aguiar-curry",
+      "name": "Cecilia M. Aguiar-Curry",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 4,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD05-patterson",
+      "name": "Joe Patterson",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 5,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD06-krell",
+      "name": "Maggy Krell",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 6,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD07-slavensky",
+      "name": "Amy L. Slavensky",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 7,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD08-tangipa",
+      "name": "David J. Tangipa",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 8,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD09-flora",
+      "name": "Heath Flora",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 9,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD10-nguyen",
+      "name": "Stephanie Nguyen",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 10,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD11-wilson",
+      "name": "Lori D. Wilson",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 11,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD12-elward",
+      "name": "Jackie N. Elward",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 12,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD13-ransom",
+      "name": "Rhodesia Ransom",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 13,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD14-wicks",
+      "name": "Buffy Wicks",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 14,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD15-vila-far-as",
+      "name": "Anamarie Ávila Farías",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 15,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD16-bauer-kahan",
+      "name": "Rebecca Bauer-Kahan",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 16,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD17-haney",
+      "name": "Matt Haney",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 17,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD18-bonta",
+      "name": "Mia Bonta",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 18,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD19-stefani",
+      "name": "Catherine Stefani",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 19,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD20-ortega",
+      "name": "Liz Ortega",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 20,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD21-papan",
+      "name": "Diane Papan",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 21,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD22-alanis",
+      "name": "Juan Alanis",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 22,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD23-berman",
+      "name": "Marc Berman",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 23,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD24-lee",
+      "name": "Alex Lee",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 24,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD25-kalra",
+      "name": "Ash Kalra",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 25,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD26-ahrens",
+      "name": "Patrick Ahrens",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 26,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD27-brian-pacheco",
+      "name": "Brian Pacheco",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 27,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD28-pellerin",
+      "name": "Gail Pellerin",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 28,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD29-rivas",
+      "name": "Robert Rivas",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 29,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD30-addis",
+      "name": "Dawn Addis",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 30,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD31-perea",
+      "name": "Annalisa Perea",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 31,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD33-cerros",
+      "name": "Hipolito A. Cerros",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 33,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD34-hughes",
+      "name": "Charles F. Hughes",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 34,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD35-andrae-gonzales",
+      "name": "Andrae Gonzales",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 35,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD36-obeso-martinez",
+      "name": "Ida S. Obeso-Martinez",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 36,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD37-hart",
+      "name": "Gregg Hart",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 37,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD38-bennett",
+      "name": "Steve Bennett",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 38,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD39-carrillo",
+      "name": "Juan Carrillo",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 39,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD40-schiavo",
+      "name": "Pilar Schiavo",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 40,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD41-harabedian",
+      "name": "John Harabedian",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 41,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD42-klein-lopez",
+      "name": "Deborah Klein Lopez",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 42,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD43-celeste-rodriguez",
+      "name": "Celeste Rodriguez",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 43,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD44-schultz",
+      "name": "Nick Schultz",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 44,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD45-ramos",
+      "name": "James C. Ramos",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 45,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD46-gabriel",
+      "name": "Jesse Gabriel",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 46,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD47-namvar",
+      "name": "Leila Namvar",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 47,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD48-blanca-rubio",
+      "name": "Blanca E. Rubio",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 48,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD49-fong",
+      "name": "Mike Fong",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 49,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD50-garcia",
+      "name": "Robert Garcia",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 50,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD51-zbur",
+      "name": "Rick Chavez Zbur",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 51,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD52-caloza",
+      "name": "Jessica Caloza",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 52,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD53-michelle-rodriguez",
+      "name": "Michelle Rodriguez",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 53,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD54-mark-gonz-lez",
+      "name": "Mark González",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 54,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD55-bryan",
+      "name": "Isaac G. Bryan",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 55,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD56-calderon",
+      "name": "Lisa Calderon",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 56,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD57-elhawary",
+      "name": "Sade Elhawary",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 57,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD58-clarissa-cervantes",
+      "name": "Clarissa Cervantes",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 58,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD59-chen",
+      "name": "Phillip Chen",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 59,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD60-jackson",
+      "name": "Corey A. Jackson",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 60,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD61-mckinnor",
+      "name": "Tina McKinnor",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 61,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD62-solache",
+      "name": "José Luis Solache Jr.",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 62,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD63-johnson",
+      "name": "Natasha Johnson",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 63,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD64-blanca-pacheco",
+      "name": "Blanca Pacheco",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 64,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD65-davis",
+      "name": "Ayanna E. Davis",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 65,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD66-seo",
+      "name": "Paul H. Seo",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 66,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD67-pulido",
+      "name": "Mark Pulido",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 67,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD68-lopez",
+      "name": "Jessie Lopez",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 68,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD69-lowenthal",
+      "name": "Josh Lowenthal",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 69,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD70-swift",
+      "name": "Paula Swift",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 70,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD71-sanchez",
+      "name": "Kate Sanchez",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 71,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD72-kluwe",
+      "name": "Chris Kluwe",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 72,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD73-petrie-norris",
+      "name": "Cottie Petrie-Norris",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 73,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD74-farias",
+      "name": "Sergio Farias",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 74,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD75-demaio",
+      "name": "Carl DeMaio",
+      "party": "Republican",
+      "chamber": "Assembly",
+      "district": 75,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD76-patel",
+      "name": "Darshana R. Patel",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 76,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD77-boerner",
+      "name": "Tasha Boerner",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 77,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD78-ward",
+      "name": "Christopher M. Ward",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 78,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD79-sharp-collins",
+      "name": "LaShae Sharp-Collins",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 79,
+      "session": "2027-2028",
+      "serving_in_session": true
+    },
+    {
+      "id": "AD80-alvarez",
+      "name": "David Alvarez",
+      "party": "Democratic",
+      "chamber": "Assembly",
+      "district": 80,
+      "session": "2027-2028",
+      "serving_in_session": true
+    }
   ]
 }
