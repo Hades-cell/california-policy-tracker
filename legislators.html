@@ -283,116 +283,99 @@ themeToggle.addEventListener("click", () => {
 });
 </script>
     
+<
 <script>
 async function loadLegislators() {
     const grid = document.getElementById("legislatorGrid");
 
     try {
-        const [assemblyResponse, senateResponse] = await Promise.all([
-        
-const sessions = ["2025-2026", "2027-2028"];
+        const sessions = ["2025-2026", "2027-2028"];
 
-const responses = await Promise.all(
-    sessions.flatMap(session => [
-        fetch(`data/legislators/${session}/assembly.json`),
-        fetch(`data/legislators/${session}/senate.json`)
-    ])
-);
+        const responses = await Promise.all(
+            sessions.flatMap(session => [
+                fetch(`data/legislators/${session}/assembly.json`),
+                fetch(`data/legislators/${session}/senate.json`)
+            ])
+        );
 
-if (responses.some(response => !response.ok)) {
-    throw new Error("Could not load legislator files.");
-}
+        if (responses.some(response => !response.ok)) {
+            throw new Error("Could not load legislator files.");
+        }
 
-const datasets = await Promise.all(
-    responses.map(response => response.json())
-);
+        const datasets = await Promise.all(
+            responses.map(response => response.json())
+        );
 
-const allLegislators = datasets.flatMap(data =>
-    data.legislators.map(person => ({
-        ...person,
-        session: data.session,
-        chamber: data.chamber
-    }))
-);
+        const allLegislators = datasets.flatMap(data =>
+            data.legislators.map(person => ({
+                ...person,
+                session: data.session,
+                chamber: data.chamber
+            }))
+        );
 
-const sessionFilter = document.getElementById("sessionFilter");
-const searchInput = document.getElementById("legislatorSearch");
+        const sessionFilter = document.getElementById("sessionFilter");
+        const searchInput = document.getElementById("legislatorSearch");
 
-function filterLegislators() {
-    const query = searchInput.value.toLowerCase().trim();
-    const chamber = document.getElementById("chamberFilter").value;
-    const party = document.getElementById("partyFilter").value;
-    const selectedSession = sessionFilter.value;
-    const status = document.getElementById("statusFilter").value;
+        function filterLegislators() {
+            const query = searchInput.value.toLowerCase().trim();
+            const chamber = document.getElementById("chamberFilter").value;
+            const party = document.getElementById("partyFilter").value;
+            const selectedSession = sessionFilter.value;
+            const status = document.getElementById("statusFilter").value;
 
-    const filtered = allLegislators.filter(person => {
-        const matchesSearch =
-            person.name.toLowerCase().includes(query) ||
-            String(person.district ?? "").includes(query);
+            const filtered = allLegislators.filter(person => {
+                const matchesSearch =
+                    person.name.toLowerCase().includes(query) ||
+                    String(person.district ?? "").includes(query);
 
-        const matchesChamber =
-            chamber === "all" || person.chamber === chamber;
+                const matchesChamber =
+                    chamber === "all" || person.chamber === chamber;
 
-        const matchesParty =
-            party === "all" ||
-            (party === "Unknown"
-                ? !person.party
-                : party === "Other"
-                    ? !["Democratic", "Republican"].includes(person.party)
-                    : person.party === party);
+                const matchesParty =
+                    party === "all" ||
+                    (party === "Unknown"
+                        ? !person.party
+                        : party === "Other"
+                            ? !["Democratic", "Republican"].includes(person.party)
+                            : person.party === party);
 
-        const matchesSession =
-            selectedSession === "all" ||
-            selectedSession === "historical" ||
-            person.session === selectedSession;
+                const matchesSession =
+                    selectedSession === "all" ||
+                    selectedSession === "historical" ||
+                    person.session === selectedSession;
 
-        const matchesStatus =
-            status === "all" ||
-            (status === "current"
-                ? person.serving_in_session
-                : !person.serving_in_session);
+                const matchesStatus =
+                    status === "all" ||
+                    (status === "current"
+                        ? person.serving_in_session
+                        : !person.serving_in_session);
 
-        return matchesSearch && matchesChamber &&
-            matchesParty && matchesSession && matchesStatus;
-    });
+                return matchesSearch && matchesChamber &&
+                    matchesParty && matchesSession && matchesStatus;
+            });
 
-    displayLegislators(filtered);
-}
+            displayLegislators(filtered);
+        }
 
-searchInput.addEventListener("input", filterLegislators);
-document.getElementById("chamberFilter").addEventListener("change", filterLegislators);
-document.getElementById("partyFilter").addEventListener("change", filterLegislators);
-sessionFilter.addEventListener("change", filterLegislators);
-document.getElementById("statusFilter").addEventListener("change", filterLegislators);
+        searchInput.addEventListener("input", filterLegislators);
+        document.getElementById("chamberFilter").addEventListener("change", filterLegislators);
+        document.getElementById("partyFilter").addEventListener("change", filterLegislators);
+        sessionFilter.addEventListener("change", filterLegislators);
+        document.getElementById("statusFilter").addEventListener("change", filterLegislators);
 
-document.getElementById("totalLegislators").textContent =
-    allLegislators.length;
-
-document.getElementById("assemblyCount").textContent =
-    allLegislators.filter(person => person.chamber === "Assembly").length;
-
-document.getElementById("senateCount").textContent =
-    allLegislators.filter(person => person.chamber === "Senate").length;
-
-allLegislators.sort((a, b) => a.name.localeCompare(b.name));
-filterLegislators();
-    }
-
-searchInput.addEventListener("input", filterLegislators);
-document.getElementById("chamberFilter").addEventListener("change", filterLegislators);
-document.getElementById("partyFilter").addEventListener("change", filterLegislators);
-        
         document.getElementById("totalLegislators").textContent =
-            legislators.length;
+            allLegislators.length;
 
         document.getElementById("assemblyCount").textContent =
-    assemblyData.legislators.filter(person => person.serving_in_session).length;
+            allLegislators.filter(person => person.chamber === "Assembly").length;
 
-document.getElementById("senateCount").textContent =
-    senateData.legislators.filter(person => person.serving_in_session).length;
-        
-        legislators.sort((a, b) => a.name.localeCompare(b.name));
-displayLegislators(legislators);
+        document.getElementById("senateCount").textContent =
+            allLegislators.filter(person => person.chamber === "Senate").length;
+
+        allLegislators.sort((a, b) => a.name.localeCompare(b.name));
+        filterLegislators();
+
     } catch (error) {
         grid.textContent =
             "Unable to load legislator information. Please try again later.";
@@ -400,7 +383,7 @@ displayLegislators(legislators);
     }
 }
 
-    function displayLegislators(list) {
+function displayLegislators(list) {
     const grid = document.getElementById("legislatorGrid");
     grid.innerHTML = "";
 
@@ -417,6 +400,7 @@ displayLegislators(legislators);
             <h3>${legislator.name}</h3>
             <p>${legislator.party || "Party unknown"}</p>
             <p>${legislator.chamber} · District ${legislator.district ?? "N/A"}</p>
+            <p>Session: ${legislator.session}</p>
             <a href="legislator.html?id=${encodeURIComponent(legislator.id)}">
                 View Profile
             </a>
@@ -424,9 +408,10 @@ displayLegislators(legislators);
 
         grid.appendChild(card);
     });
-    }
-    
+}
+
 loadLegislators();
 </script>
+
 </body>
 </html>
