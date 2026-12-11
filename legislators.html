@@ -401,8 +401,7 @@ function displayLegislators(list) {
             <p>${legislator.party || "Party unknown"}</p>
             <p>${legislator.chamber} · District ${legislator.district ?? "N/A"}</p>
             <p>Session: ${legislator.session}</p>
-            <a href="legislator.html?id=${encodeURIComponent(legislator.id)}">
-                View Profile
+          <a href="legislator.html?id=${encodeURIComponent(legislator.id)}&session=${encodeURIComponent(legislator.session)}">View Profile</a>
             </a>
         `;
 
