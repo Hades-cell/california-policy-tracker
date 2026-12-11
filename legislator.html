@@ -252,9 +252,33 @@
         </p>
     </footer>
 <script>
+const themeToggle = document.getElementById("themeToggle");
+
+// Apply saved dark-mode preference
+if (localStorage.getItem("cpt-theme") === "dark") {
+    document.body.classList.add("dark-mode");
+    themeToggle.textContent = "Light Mode";
+}
+
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    localStorage.setItem("cpt-theme", isDark ? "dark" : "light");
+    themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+});
+
 async function loadLegislatorProfile() {
     const params = new URLSearchParams(window.location.search);
     const legislatorId = params.get("id");
+    const requestedSession = params.get("session");
+
+    const allowedSessions = ["2025-2026", "2027-2028"];
+
+    const session = allowedSessions.includes(requestedSession)
+        ? requestedSession
+        : "2025-2026";
 
     if (!legislatorId) {
         document.getElementById("legislatorName").textContent =
@@ -264,11 +288,13 @@ async function loadLegislatorProfile() {
 
     try {
         const files = [
-            "data/legislators/2025-2026/assembly.json",
-            "data/legislators/2025-2026/senate.json"
+            `data/legislators/${session}/assembly.json`,
+            `data/legislators/${session}/senate.json`
         ];
 
-        const responses = await Promise.all(files.map(file => fetch(file)));
+        const responses = await Promise.all(
+            files.map(file => fetch(file))
+        );
 
         if (responses.some(response => !response.ok)) {
             throw new Error("Could not load legislator data.");
@@ -289,20 +315,29 @@ async function loadLegislatorProfile() {
 
         document.getElementById("legislatorName").textContent = person.name;
         document.getElementById("fullName").textContent = person.name;
-        document.getElementById("party").textContent = person.party || "Unknown";
-        document.getElementById("chamber").textContent = person.chamber || "Unknown";
+        document.getElementById("party").textContent =
+            person.party || "Unknown";
+        document.getElementById("chamber").textContent =
+            person.chamber || "Unknown";
         document.getElementById("district").textContent =
             person.district ?? "Not available";
-        document.getElementById("currentSession").textContent = "2025–2026";
+
+        document.getElementById("currentSession").textContent =
+            session.replace("-", "–");
+
         document.getElementById("currentStatus").textContent =
-            person.serving_in_session ? "Serving during this session" :
-            "Not currently serving in this session";
+            person.serving_in_session
+                ? "Current Legislator"
+                : "Former Legislator";
+
         document.getElementById("legislatorParty").textContent =
             person.party || "Party unknown";
+
         document.getElementById("legislatorPosition").textContent =
             `${person.chamber || "Chamber unknown"} · District ${person.district ?? "N/A"}`;
+
         document.getElementById("legislatorStatus").textContent =
-            person.serving_in_session ? "Serving in session" : "Not serving in session";
+            person.serving_in_session ? "Current" : "Former";
 
     } catch (error) {
         document.getElementById("legislatorName").textContent =
