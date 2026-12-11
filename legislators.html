@@ -289,49 +289,94 @@ async function loadLegislators() {
 
     try {
         const [assemblyResponse, senateResponse] = await Promise.all([
-            fetch("data/legislators/2025-2026/assembly.json"),
-            fetch("data/legislators/2025-2026/senate.json")
-        ]);
+        
+const sessions = ["2025-2026", "2027-2028"];
 
-        if (!assemblyResponse.ok || !senateResponse.ok) {
-            throw new Error("Could not load legislator files.");
-        }
+const responses = await Promise.all(
+    sessions.flatMap(session => [
+        fetch(`data/legislators/${session}/assembly.json`),
+        fetch(`data/legislators/${session}/senate.json`)
+    ])
+);
 
-        const assemblyData = await assemblyResponse.json();
-        const senateData = await senateResponse.json();
+if (responses.some(response => !response.ok)) {
+    throw new Error("Could not load legislator files.");
+}
 
-        const legislators = [
-    ...assemblyData.legislators,
-    ...senateData.legislators
-].filter(person => person.serving_in_session);
+const datasets = await Promise.all(
+    responses.map(response => response.json())
+);
 
+const allLegislators = datasets.flatMap(data =>
+    data.legislators.map(person => ({
+        ...person,
+        session: data.session,
+        chamber: data.chamber
+    }))
+);
+
+const sessionFilter = document.getElementById("sessionFilter");
 const searchInput = document.getElementById("legislatorSearch");
-        function filterLegislators() {
+
+function filterLegislators() {
     const query = searchInput.value.toLowerCase().trim();
     const chamber = document.getElementById("chamberFilter").value;
     const party = document.getElementById("partyFilter").value;
+    const selectedSession = sessionFilter.value;
+    const status = document.getElementById("statusFilter").value;
 
-    const filtered = legislators.filter(legislator => {
+    const filtered = allLegislators.filter(person => {
         const matchesSearch =
-            legislator.name.toLowerCase().includes(query) ||
-            String(legislator.district ?? "").includes(query);
+            person.name.toLowerCase().includes(query) ||
+            String(person.district ?? "").includes(query);
 
         const matchesChamber =
-            chamber === "all" || legislator.chamber === chamber;
+            chamber === "all" || person.chamber === chamber;
 
         const matchesParty =
             party === "all" ||
             (party === "Unknown"
-                ? !legislator.party
+                ? !person.party
                 : party === "Other"
-                    ? !["Democratic", "Republican"].includes(legislator.party)
-                    : legislator.party === party);
+                    ? !["Democratic", "Republican"].includes(person.party)
+                    : person.party === party);
 
-        return matchesSearch && matchesChamber && matchesParty;
+        const matchesSession =
+            selectedSession === "all" ||
+            selectedSession === "historical" ||
+            person.session === selectedSession;
+
+        const matchesStatus =
+            status === "all" ||
+            (status === "current"
+                ? person.serving_in_session
+                : !person.serving_in_session);
+
+        return matchesSearch && matchesChamber &&
+            matchesParty && matchesSession && matchesStatus;
     });
 
     displayLegislators(filtered);
-        }
+}
+
+searchInput.addEventListener("input", filterLegislators);
+document.getElementById("chamberFilter").addEventListener("change", filterLegislators);
+document.getElementById("partyFilter").addEventListener("change", filterLegislators);
+sessionFilter.addEventListener("change", filterLegislators);
+document.getElementById("statusFilter").addEventListener("change", filterLegislators);
+
+document.getElementById("totalLegislators").textContent =
+    allLegislators.length;
+
+document.getElementById("assemblyCount").textContent =
+    allLegislators.filter(person => person.chamber === "Assembly").length;
+
+document.getElementById("senateCount").textContent =
+    allLegislators.filter(person => person.chamber === "Senate").length;
+
+allLegislators.sort((a, b) => a.name.localeCompare(b.name));
+filterLegislators();
+    }
 
 searchInput.addEventListener("input", filterLegislators);
 document.getElementById("chamberFilter").addEventListener("change", filterLegislators);
