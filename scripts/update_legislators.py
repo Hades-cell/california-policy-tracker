@@ -16,8 +16,8 @@ def main():
     print("Downloading California legislator data...")
 
     df = pd.read_parquet(DATA_URL)
-    df = df[df["session"] == "2025-2026"].copy()
-
+    df = df[df["session"] == "2027-2028"].copy()
+    
     required = {
         "session", "chamber", "district",
         "name", "party"
