@@ -1,26 +1,28 @@
 
 import json
-import os
 from pathlib import Path
 
 import pandas as pd
 
+SESSION = "2027-2028"
+
 DATA_URL = (
     "https://huggingface.co/datasets/chrissoria/"
-    "california-bills/resolve/main/data/legislators/2025-2026.parquet"
+    f"california-bills/resolve/main/data/legislators/{SESSION}.parquet"
 )
 
-OUTPUT_DIR = Path("data/legislators/2025-2026")
+OUTPUT_DIR = Path(f"data/legislators/{SESSION}")
+
 
 def main():
-    print("Downloading California legislator data...")
+    print(f"Downloading California legislator data for {SESSION}...")
 
     df = pd.read_parquet(DATA_URL)
-    df = df[df["session"] == "2027-2028"].copy()
-    
+    df = df[df["session"] == SESSION].copy()
+
     required = {
         "session", "chamber", "district",
-        "name", "party"
+        "name", "party", "serving"
     }
 
     missing = required - set(df.columns)
@@ -50,17 +52,17 @@ def main():
                 "party": str(row["party"]),
                 "chamber": output_chamber,
                 "district": (
-    None if pd.isna(row["district"])
-    else int(row["district"])
-),
-                "session": "2025-2026",
+                    None if pd.isna(row["district"])
+                    else int(row["district"])
+                ),
+                "session": SESSION,
                 "serving_in_session": bool(row["serving"])
             }
 
             legislators.append(person)
 
         output = {
-            "session": "2025-2026",
+            "session": SESSION,
             "chamber": output_chamber,
             "last_updated": None,
             "source": "Hugging Face - California Legislature dataset",
@@ -72,6 +74,6 @@ def main():
 
         print(f"{output_chamber}: {len(legislators)} records")
 
+
 if __name__ == "__main__":
     main()
-
