@@ -185,23 +185,6 @@ nav button {
                 </p>
             </section>
 
-            <section class="directory-stats">
-                <div class="stat-card">
-                    <h2 id="totalLegislators">—</h2>
-                    <p>Legislators</p>
-                </div>
-
-                <div class="stat-card">
-                    <h2 id="assemblyCount">—</h2>
-                    <p>Assembly</p>
-                </div>
-
-                <div class="stat-card">
-                    <h2 id="senateCount">—</h2>
-                    <p>Senate</p>
-                </div>
-            </section>
-
             <section class="directory-controls">
                 <h2>Find a Legislator</h2>
 
@@ -363,15 +346,6 @@ async function loadLegislators() {
         document.getElementById("partyFilter").addEventListener("change", filterLegislators);
         sessionFilter.addEventListener("change", filterLegislators);
         document.getElementById("statusFilter").addEventListener("change", filterLegislators);
-
-        document.getElementById("totalLegislators").textContent =
-            allLegislators.length;
-
-        document.getElementById("assemblyCount").textContent =
-            allLegislators.filter(person => person.chamber === "Assembly").length;
-
-        document.getElementById("senateCount").textContent =
-            allLegislators.filter(person => person.chamber === "Senate").length;
 
         allLegislators.sort((a, b) => a.name.localeCompare(b.name));
         filterLegislators();
