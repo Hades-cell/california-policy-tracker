@@ -117,43 +117,296 @@
         @media (max-width: 500px) {
             .directory-grid {
                 grid-template-columns: 1fr;
-            }
+* {
+    box-sizing: border-box;
+}
 
-            .filter-grid {
-                grid-template-columns: 1fr;
-            }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #F3F1EB;
+    color: #202A35;
+}
 
-            .directory-stats {
-                grid-template-columns: 1fr;
-            }
-        }
+header {
+    background: #202A35;
+    color: white;
+    padding: 22px 6%;
+    border-bottom: 5px solid #B83A3A;
+}
 
-        body.dark-mode .stat-card,
-        body.dark-mode .directory-controls {
-            background: #2b3541;
-        }
+header h2 {
+    margin: 0 0 15px;
+}
 
-        body.dark-mode .legislator-card {
-            background: #202a35;
-            border-color: #46515d;
-        }
-        nav {
+nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
 }
 
-nav a,
-nav button {
-    margin: 0;
-    vertical-align: middle;
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-nav button {
-    align-self: center;
+nav a:hover {
+    color: #F08080;
 }
-    </style>
+
+#themeToggle {
+    background: #245B3A;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#themeToggle:hover {
+    background: #19452B;
+}
+
+main {
+    padding: 30px 6%;
+}
+
+.page-header {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.page-header h1 {
+    color: #245B3A;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #526174;
+    line-height: 1.7;
+}
+
+.directory-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.directory-intro {
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #245B3A;
+}
+
+.directory-intro p {
+    color: #526174;
+    line-height: 1.7;
+}
+
+.directory-controls {
+    padding: 22px;
+    border-radius: 10px;
+    background: white;
+    border: 1px solid #DDDCD5;
+    margin-bottom: 30px;
+}
+
+.directory-controls h2 {
+    margin-top: 0;
+}
+
+.directory-controls input,
+.directory-controls select {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #C8CEC7;
+    border-radius: 6px;
+    font-size: 16px;
+    background: white;
+    color: #202A35;
+}
+
+.directory-controls input:focus,
+.directory-controls select:focus {
+    outline: 2px solid #245B3A;
+    border-color: #245B3A;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.directory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.legislator-card {
+    border: 1px solid #DDDCD5;
+    border-left: 4px solid #245B3A;
+    border-radius: 10px;
+    padding: 18px;
+    background: white;
+}
+
+.legislator-card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #245B3A;
+}
+
+.legislator-card p {
+    color: #526174;
+    line-height: 1.5;
+}
+
+.legislator-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #B83A3A;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.legislator-card a:hover {
+    color: #872727;
+    text-decoration: underline;
+}
+
+footer {
+    background: #202A35;
+    border-top: 5px solid #245B3A;
+    color: white;
+    padding: 25px 6%;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+    background: #151B22;
+    color: #E8EDF2;
+}
+
+body.dark-mode header {
+    background: #101820;
+}
+
+body.dark-mode .page-header h1,
+body.dark-mode h2,
+body.dark-mode .legislator-card h3 {
+    color: #A8D5B5;
+}
+
+body.dark-mode .page-header p,
+body.dark-mode .directory-intro p,
+body.dark-mode .legislator-card p {
+    color: #C3CDD6;
+}
+
+body.dark-mode .directory-controls {
+    background: #202A35;
+    border-color: #3A4652;
+}
+
+body.dark-mode .legislator-card {
+    background: #26323E;
+    border-color: #3A4652;
+    border-left-color: #245B3A;
+}
+
+body.dark-mode .directory-controls input,
+body.dark-mode .directory-controls select {
+    background: #26323E;
+    color: #E8EDF2;
+    border-color: #526174;
+}
+
+body.dark-mode .legislator-card a {
+    color: #F08080;
+}
+
+body.dark-mode footer {
+    background: #101820;
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+    .directory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+
+    header {
+        padding: 20px 4%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    #themeToggle {
+        padding: 10px 12px;
+    }
+
+    main {
+        padding: 20px 3%;
+    }
+
+    .directory-container {
+        padding: 10px;
+    }
+
+    .directory-grid,
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .directory-controls {
+        padding: 15px;
+    }
+
+    .legislator-card {
+        padding: 15px;
+    }
+
+    .directory-controls input,
+    .directory-controls select {
+        min-height: 44px;
+    }
+
+    footer {
+        padding: 20px 12px;
+    }
+}
+</style>
 </head>
 
 <body>
