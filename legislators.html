@@ -506,6 +506,7 @@ function displayLegislators(list) {
             <h3>${legislator.name}</h3>
             <p>${legislator.party || "Party unknown"}</p>
             <p>${legislator.chamber} · District ${legislator.district ?? "N/A"}</p>
+            <p>Status: ${legislator.serving ? "Currently Serving" : "Former Member"}</p>
             <p>Session: ${legislator.session}</p>
           <a href="legislator.html?id=${encodeURIComponent(legislator.id)}&session=${encodeURIComponent(legislator.session)}">View Profile</a>
         `;
