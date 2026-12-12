@@ -502,7 +502,21 @@ async function loadLegislators() {
                     matchesParty && matchesSession && matchesStatus;
             });
 
-            displayLegislators(filtered);
+            const sortBy = document.getElementById("sortFilter").value;
+
+filtered.sort((a, b) => {
+    if (sortBy === "district") {
+        return Number(a.district) - Number(b.district);
+    }
+
+    if (sortBy === "firstElected") {
+        return Number(a.first_elected || 0) - Number(b.first_elected || 0);
+    }
+
+    return a.name.localeCompare(b.name);
+});
+
+displayLegislators(filtered);
         }
 
         searchInput.addEventListener("input", filterLegislators);
