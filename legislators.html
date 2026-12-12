@@ -486,7 +486,7 @@ displayLegislators(filtered);
         document.getElementById("chamberFilter").addEventListener("change", filterLegislators);
         document.getElementById("partyFilter").addEventListener("change", filterLegislators);
         sessionFilter.addEventListener("change", filterLegislators);
-        document.getElementById("statusFilter").addEventListener("change", filterLegislators);
+        document.getElementById("sortFilter").addEventListener("change", filterLegislators);
 
         allLegislators.sort((a, b) => a.name.localeCompare(b.name));
         filterLegislators();
