@@ -299,6 +299,21 @@ body.dark-mode .legislator-card a {
     color: #A8D5B5;
     background: #263D30;
     }
+    .profile-button {
+    display: inline-block;
+    margin-top: auto;
+    padding: 9px 14px;
+    background: #245B3A;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.profile-button:hover {
+    background: #19452B;
+}
 }
 </style>
 </head>
@@ -523,7 +538,8 @@ function displayLegislators(list) {
             <p>${legislator.chamber} · District ${legislator.district ?? "N/A"}</p>
             <p class="member-status">${legislator.serving ? "Currently Serving" : "Former Member"}</p>
           <a href="legislator.html?id=${encodeURIComponent(legislator.id)}&session=${encodeURIComponent(legislator.session)}">View Profile</a>
-        `;
+          <a class="profile-button" href="legislator.html?id=${encodeURIComponent(legislator.id)}&session=${encodeURIComponent(legislator.session)}">View Profile</a>
+        ;
 
         grid.appendChild(card);
     });
