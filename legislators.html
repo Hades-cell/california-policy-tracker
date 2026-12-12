@@ -417,13 +417,13 @@ async function loadLegislators() {
         );
 
         const allLegislators = datasets.flatMap(data =>
-            data.legislators.map(person => ({
-                ...person,
-                session: data.session,
-                chamber: data.chamber
-            }))
-        );
-
+    data.legislators.map(person => ({
+        ...person,
+        session: data.session,
+        chamber: data.chamber,
+        serving_in_session: data.session === "2027-2028"
+    }))
+);
         const sessionFilter = document.getElementById("sessionFilter");
         const searchInput = document.getElementById("legislatorSearch");
 
