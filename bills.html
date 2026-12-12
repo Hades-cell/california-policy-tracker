@@ -1189,7 +1189,17 @@ const savedSession = sessionStorage.getItem("selectedSession");
 sessionSelect.value = savedSession || "20272028";
 
 trackerSessionSelect.value = sessionSelect.value;
+function updateActiveSessionLabel() {
+  const label = document.getElementById("activeSessionLabel");
 
+  label.textContent =
+    sessionSelect.value === "20272028"
+      ? "2027–2028 Legislative Session"
+      : "2025–2026 Legislative Session";
+}
+
+updateActiveSessionLabel();
+  
 function changeSession(newSession) {
   sessionStorage.setItem("selectedSession", newSession);
   location.reload();
