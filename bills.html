@@ -530,8 +530,8 @@ nav button {
 
 <select id="sessionSelect"
   style="width:100%;padding:13px;margin:8px 0;">
-  <option value="20252026">2025–2026</option>
-  <option value="20272028">2027–2028</option>
+<option value="20272028" selected>2027–2028</option>
+<option value="20252026">2025–2026</option>
 </select>
 
   <p>Enter a bill number:</p>
@@ -1183,9 +1183,7 @@ const trackerSessionSelect =
 
 const savedSession = sessionStorage.getItem("selectedSession");
 
-if (savedSession) {
-  sessionSelect.value = savedSession;
-}
+sessionSelect.value = savedSession || "20272028";
 
 trackerSessionSelect.value = sessionSelect.value;
 
