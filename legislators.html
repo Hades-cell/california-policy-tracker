@@ -284,6 +284,16 @@ body.dark-mode .legislator-card a {
     footer {
         padding: 20px 12px;
     }
+    .member-status {
+    display: inline-block;
+    color: #245B3A;
+    background: #E8F0E9;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: fit-content;
+    }
 }
 </style>
 </head>
@@ -506,8 +516,7 @@ function displayLegislators(list) {
             <h3>${legislator.name}</h3>
             <p>${legislator.party || "Party unknown"}</p>
             <p>${legislator.chamber} · District ${legislator.district ?? "N/A"}</p>
-            <p>Status: ${legislator.serving ? "Currently Serving" : "Former Member"}</p>
-            <p>Session: ${legislator.session}</p>
+            <p class="member-status">${legislator.serving ? "Currently Serving" : "Former Member"}</p>
           <a href="legislator.html?id=${encodeURIComponent(legislator.id)}&session=${encodeURIComponent(legislator.session)}">View Profile</a>
         `;
 
