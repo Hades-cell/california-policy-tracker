@@ -323,6 +323,8 @@ async function loadLegislatorProfile() {
     person.district ?? "Not available";
         document.getElementById("firstElected").textContent =
     person.first_elected ?? "Not yet verified";
+        document.getElementById("serviceBegan").textContent =
+    person.service_began ?? "Not yet verified";
 
         document.getElementById("currentSession").textContent =
             session.replace("-", "–");
