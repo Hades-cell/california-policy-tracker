@@ -11,7 +11,8 @@
       "chamber": "Senate",
       "district": 1,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD02-connolly",
@@ -20,7 +21,8 @@
       "chamber": "Senate",
       "district": 2,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD03-cabaldon",
@@ -29,7 +31,8 @@
       "chamber": "Senate",
       "district": 3,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD04-duarte",
@@ -38,7 +41,8 @@
       "chamber": "Senate",
       "district": 4,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD05-mcnerney",
@@ -47,7 +51,8 @@
       "chamber": "Senate",
       "district": 5,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD06-niello",
@@ -56,7 +61,8 @@
       "chamber": "Senate",
       "district": 6,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD07-arregu-n",
@@ -65,7 +71,8 @@
       "chamber": "Senate",
       "district": 7,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD08-ashby",
@@ -74,7 +81,8 @@
       "chamber": "Senate",
       "district": 8,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD09-grayson",
@@ -83,7 +91,8 @@
       "chamber": "Senate",
       "district": 9,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD10-sakakihara",
@@ -92,7 +101,8 @@
       "chamber": "Senate",
       "district": 10,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD11-wiener",
@@ -101,7 +111,8 @@
       "chamber": "Senate",
       "district": 11,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD12-magsig",
@@ -110,7 +121,8 @@
       "chamber": "Senate",
       "district": 12,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD13-becker",
@@ -119,16 +131,18 @@
       "chamber": "Senate",
       "district": 13,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD14-soria",
-      "name": "Esmeralda Soria",
+      "name": "Esmeralda Z. Soria",
       "party": "Democratic",
       "chamber": "Senate",
       "district": 14,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD15-cortese",
@@ -137,7 +151,8 @@
       "chamber": "Senate",
       "district": 15,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD16-hurtado",
@@ -146,7 +161,8 @@
       "chamber": "Senate",
       "district": 16,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD17-laird",
@@ -155,7 +171,8 @@
       "chamber": "Senate",
       "district": 17,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD18-padilla",
@@ -164,7 +181,8 @@
       "chamber": "Senate",
       "district": 18,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD19-ochoa-bogh",
@@ -173,7 +191,8 @@
       "chamber": "Senate",
       "district": 19,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD20-menjivar",
@@ -182,7 +201,8 @@
       "chamber": "Senate",
       "district": 20,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD21-lim-n",
@@ -191,7 +211,8 @@
       "chamber": "Senate",
       "district": 21,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD22-rubio",
@@ -200,7 +221,8 @@
       "chamber": "Senate",
       "district": 22,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD23-valladares",
@@ -209,7 +231,8 @@
       "chamber": "Senate",
       "district": 23,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD24-goldsmith",
@@ -218,7 +241,8 @@
       "chamber": "Senate",
       "district": 24,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD25-p-rez",
@@ -227,7 +251,8 @@
       "chamber": "Senate",
       "district": 25,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD26-hernandez",
@@ -236,7 +261,8 @@
       "chamber": "Senate",
       "district": 26,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD27-stern",
@@ -245,7 +271,8 @@
       "chamber": "Senate",
       "district": 27,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD28-smallwood-cuevas",
@@ -254,7 +281,8 @@
       "chamber": "Senate",
       "district": 28,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD29-reyes",
@@ -263,7 +291,8 @@
       "chamber": "Senate",
       "district": 29,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD30-archuleta",
@@ -272,7 +301,8 @@
       "chamber": "Senate",
       "district": 30,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD31-cervantes",
@@ -281,7 +311,8 @@
       "chamber": "Senate",
       "district": 31,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD32-seyarto",
@@ -290,7 +321,8 @@
       "chamber": "Senate",
       "district": 32,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD33-gonzalez",
@@ -299,7 +331,8 @@
       "chamber": "Senate",
       "district": 33,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD34-valencia",
@@ -308,7 +341,8 @@
       "chamber": "Senate",
       "district": 34,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD35-richardson",
@@ -317,7 +351,8 @@
       "chamber": "Senate",
       "district": 35,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD36-duncan",
@@ -326,7 +361,8 @@
       "chamber": "Senate",
       "district": 36,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD37-choi",
@@ -335,7 +371,8 @@
       "chamber": "Senate",
       "district": 37,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD38-blakespear",
@@ -344,7 +381,8 @@
       "chamber": "Senate",
       "district": 38,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD39-weber-pierson",
@@ -353,7 +391,8 @@
       "chamber": "Senate",
       "district": 39,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "SD40-elliott",
@@ -362,7 +401,8 @@
       "chamber": "Senate",
       "district": 40,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     }
   ]
 }

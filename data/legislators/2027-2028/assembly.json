@@ -11,7 +11,8 @@
       "chamber": "Assembly",
       "district": 1,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD02-rogers",
@@ -20,7 +21,8 @@
       "chamber": "Assembly",
       "district": 2,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD03-belza",
@@ -29,7 +31,8 @@
       "chamber": "Assembly",
       "district": 3,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD04-aguiar-curry",
@@ -38,7 +41,8 @@
       "chamber": "Assembly",
       "district": 4,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD05-patterson",
@@ -47,7 +51,8 @@
       "chamber": "Assembly",
       "district": 5,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD06-krell",
@@ -56,7 +61,8 @@
       "chamber": "Assembly",
       "district": 6,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD07-slavensky",
@@ -65,7 +71,8 @@
       "chamber": "Assembly",
       "district": 7,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD08-tangipa",
@@ -74,7 +81,8 @@
       "chamber": "Assembly",
       "district": 8,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD09-flora",
@@ -83,7 +91,8 @@
       "chamber": "Assembly",
       "district": 9,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD10-nguyen",
@@ -92,7 +101,8 @@
       "chamber": "Assembly",
       "district": 10,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD11-wilson",
@@ -101,7 +111,8 @@
       "chamber": "Assembly",
       "district": 11,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD12-elward",
@@ -110,7 +121,8 @@
       "chamber": "Assembly",
       "district": 12,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD13-ransom",
@@ -119,7 +131,8 @@
       "chamber": "Assembly",
       "district": 13,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD14-wicks",
@@ -128,7 +141,8 @@
       "chamber": "Assembly",
       "district": 14,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD15-vila-far-as",
@@ -137,7 +151,8 @@
       "chamber": "Assembly",
       "district": 15,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD16-bauer-kahan",
@@ -146,7 +161,8 @@
       "chamber": "Assembly",
       "district": 16,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD17-haney",
@@ -155,7 +171,8 @@
       "chamber": "Assembly",
       "district": 17,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD18-bonta",
@@ -164,7 +181,8 @@
       "chamber": "Assembly",
       "district": 18,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD19-stefani",
@@ -173,7 +191,8 @@
       "chamber": "Assembly",
       "district": 19,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD20-ortega",
@@ -182,7 +201,8 @@
       "chamber": "Assembly",
       "district": 20,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD21-papan",
@@ -191,7 +211,8 @@
       "chamber": "Assembly",
       "district": 21,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD22-alanis",
@@ -200,7 +221,8 @@
       "chamber": "Assembly",
       "district": 22,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD23-berman",
@@ -209,7 +231,8 @@
       "chamber": "Assembly",
       "district": 23,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD24-lee",
@@ -218,7 +241,8 @@
       "chamber": "Assembly",
       "district": 24,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD25-kalra",
@@ -227,7 +251,8 @@
       "chamber": "Assembly",
       "district": 25,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD26-ahrens",
@@ -236,7 +261,8 @@
       "chamber": "Assembly",
       "district": 26,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD27-brian-pacheco",
@@ -245,7 +271,8 @@
       "chamber": "Assembly",
       "district": 27,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD28-pellerin",
@@ -254,7 +281,8 @@
       "chamber": "Assembly",
       "district": 28,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD29-rivas",
@@ -263,7 +291,8 @@
       "chamber": "Assembly",
       "district": 29,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD30-addis",
@@ -272,7 +301,8 @@
       "chamber": "Assembly",
       "district": 30,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD31-perea",
@@ -281,7 +311,8 @@
       "chamber": "Assembly",
       "district": 31,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD33-cerros",
@@ -290,7 +321,8 @@
       "chamber": "Assembly",
       "district": 33,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD34-hughes",
@@ -299,7 +331,8 @@
       "chamber": "Assembly",
       "district": 34,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD35-andrae-gonzales",
@@ -308,7 +341,8 @@
       "chamber": "Assembly",
       "district": 35,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD36-obeso-martinez",
@@ -317,7 +351,8 @@
       "chamber": "Assembly",
       "district": 36,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD37-hart",
@@ -326,7 +361,8 @@
       "chamber": "Assembly",
       "district": 37,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD38-bennett",
@@ -335,7 +371,8 @@
       "chamber": "Assembly",
       "district": 38,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD39-carrillo",
@@ -344,7 +381,8 @@
       "chamber": "Assembly",
       "district": 39,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD40-schiavo",
@@ -353,7 +391,8 @@
       "chamber": "Assembly",
       "district": 40,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD41-harabedian",
@@ -362,7 +401,8 @@
       "chamber": "Assembly",
       "district": 41,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD42-klein-lopez",
@@ -371,7 +411,8 @@
       "chamber": "Assembly",
       "district": 42,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD43-celeste-rodriguez",
@@ -380,7 +421,8 @@
       "chamber": "Assembly",
       "district": 43,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD44-schultz",
@@ -389,7 +431,8 @@
       "chamber": "Assembly",
       "district": 44,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD45-ramos",
@@ -398,7 +441,8 @@
       "chamber": "Assembly",
       "district": 45,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD46-gabriel",
@@ -407,7 +451,8 @@
       "chamber": "Assembly",
       "district": 46,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD47-namvar",
@@ -416,7 +461,8 @@
       "chamber": "Assembly",
       "district": 47,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD48-blanca-rubio",
@@ -425,7 +471,8 @@
       "chamber": "Assembly",
       "district": 48,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD49-fong",
@@ -434,7 +481,8 @@
       "chamber": "Assembly",
       "district": 49,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD50-garcia",
@@ -443,7 +491,8 @@
       "chamber": "Assembly",
       "district": 50,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD51-zbur",
@@ -452,7 +501,8 @@
       "chamber": "Assembly",
       "district": 51,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD52-caloza",
@@ -461,7 +511,8 @@
       "chamber": "Assembly",
       "district": 52,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD53-michelle-rodriguez",
@@ -470,7 +521,8 @@
       "chamber": "Assembly",
       "district": 53,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD54-mark-gonz-lez",
@@ -479,7 +531,8 @@
       "chamber": "Assembly",
       "district": 54,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD55-bryan",
@@ -488,7 +541,8 @@
       "chamber": "Assembly",
       "district": 55,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD56-calderon",
@@ -497,7 +551,8 @@
       "chamber": "Assembly",
       "district": 56,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD57-elhawary",
@@ -506,7 +561,8 @@
       "chamber": "Assembly",
       "district": 57,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD58-clarissa-cervantes",
@@ -515,7 +571,8 @@
       "chamber": "Assembly",
       "district": 58,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD59-chen",
@@ -524,7 +581,8 @@
       "chamber": "Assembly",
       "district": 59,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD60-jackson",
@@ -533,7 +591,8 @@
       "chamber": "Assembly",
       "district": 60,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD61-mckinnor",
@@ -542,7 +601,8 @@
       "chamber": "Assembly",
       "district": 61,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD62-solache",
@@ -551,7 +611,8 @@
       "chamber": "Assembly",
       "district": 62,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD63-johnson",
@@ -560,7 +621,8 @@
       "chamber": "Assembly",
       "district": 63,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD64-blanca-pacheco",
@@ -569,7 +631,8 @@
       "chamber": "Assembly",
       "district": 64,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD65-davis",
@@ -578,7 +641,8 @@
       "chamber": "Assembly",
       "district": 65,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD66-seo",
@@ -587,7 +651,8 @@
       "chamber": "Assembly",
       "district": 66,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD67-pulido",
@@ -596,7 +661,8 @@
       "chamber": "Assembly",
       "district": 67,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD68-lopez",
@@ -605,7 +671,8 @@
       "chamber": "Assembly",
       "district": 68,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD69-lowenthal",
@@ -614,7 +681,8 @@
       "chamber": "Assembly",
       "district": 69,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD70-swift",
@@ -623,7 +691,8 @@
       "chamber": "Assembly",
       "district": 70,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD71-sanchez",
@@ -632,7 +701,8 @@
       "chamber": "Assembly",
       "district": 71,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD72-kluwe",
@@ -641,7 +711,8 @@
       "chamber": "Assembly",
       "district": 72,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD73-petrie-norris",
@@ -650,7 +721,8 @@
       "chamber": "Assembly",
       "district": 73,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD74-farias",
@@ -659,7 +731,8 @@
       "chamber": "Assembly",
       "district": 74,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD75-demaio",
@@ -668,7 +741,8 @@
       "chamber": "Assembly",
       "district": 75,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD76-patel",
@@ -677,7 +751,8 @@
       "chamber": "Assembly",
       "district": 76,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD77-boerner",
@@ -686,7 +761,8 @@
       "chamber": "Assembly",
       "district": 77,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD78-ward",
@@ -695,7 +771,8 @@
       "chamber": "Assembly",
       "district": 78,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD79-sharp-collins",
@@ -704,7 +781,8 @@
       "chamber": "Assembly",
       "district": 79,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     },
     {
       "id": "AD80-alvarez",
@@ -713,7 +791,8 @@
       "chamber": "Assembly",
       "district": 80,
       "session": "2027-2028",
-      "serving_in_session": true
+      "serving_in_session": true,
+      "first_elected": null
     }
   ]
 }
