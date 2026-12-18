@@ -56,7 +56,7 @@ def main():
                     else int(row["district"])
                 ),
                 "session": SESSION,
-"serving_in_session": bool(row["serving"]),
+"serving_in_session": SESSION == "2027-2028",
 "first_elected": None
             }
 
