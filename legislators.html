@@ -424,6 +424,15 @@ if (!historyResponse.ok) {
 }
 
 const electionHistory = await historyResponse.json();
+        const leadershipResponse = await fetch(
+    "data/legislators/leadership.json"
+);
+
+if (!leadershipResponse.ok) {
+    throw new Error("Could not load leadership data.");
+}
+
+const leadership = await leadershipResponse.json();
         
 const allLegislators = datasets.flatMap(data =>
     data.legislators.map(person => ({
