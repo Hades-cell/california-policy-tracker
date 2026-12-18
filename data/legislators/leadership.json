@@ -1,4 +1,20 @@
 {
-  "assembly": {},
+  "assembly": {
+    "AD29-rivas": [
+      "Speaker of the Assembly"
+    ],
+    "AD69-lowenthal": [
+      "Speaker pro Tempore"
+    ],
+    "AD04-aguiar-curry": [
+      "Majority Leader"
+    ],
+    "AD51-zbur": [
+      "Democratic Caucus Chair"
+    ],
+    "AD01-hadwick": [
+      "Republican Leader"
+    ]
+  },
   "senate": {}
 }
