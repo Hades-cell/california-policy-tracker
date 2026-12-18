@@ -262,6 +262,31 @@ body.dark-mode .member-status {
     background: #263D30;
 }
 
+        .leadership-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 10px;
+}
+
+.leadership-badge {
+    display: inline-block;
+    background: #F5E8E5;
+    color: #872727;
+    border: 1px solid #E7C7C2;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+body.dark-mode .leadership-badge {
+    background: #3B2B2D;
+    color: #F08080;
+    border-color: #694247;
+}
+
 .profile-button {
     display: inline-block;
     margin-top: auto;
@@ -444,7 +469,7 @@ const allLegislators = datasets.flatMap(data =>
         service_began:
             electionHistory[person.id]?.service_began ?? null,
         leadership_roles:
-    leadership[(person.chamber || "").toLowerCase()]?.[person.id] ?? []
+    leadership[(data.chamber || "").toLowerCase()]?.[person.id] ?? []
     }))
 );
         const sessionFilter = document.getElementById("sessionFilter");
@@ -538,13 +563,25 @@ function displayLegislators(list) {
         card.className = "legislator-card";
 
         card.innerHTML = `
-            <h3>${legislator.name}</h3>
-            <p>${legislator.party || "Party unknown"}</p>
-            <p>${legislator.chamber} · District ${legislator.district ?? "N/A"}</p>
-<p class="member-status">${legislator.serving_in_session ? "Currently Serving" : "Former Member"}</p>
-            <a class="profile-button" href="legislator.html?id=${encodeURIComponent(legislator.id)}&session=${encodeURIComponent(legislator.session)}">View Profile</a>
-        `;
+    <h3>${legislator.name}</h3>
 
+    ${legislator.leadership_roles?.length
+        ? `<div class="leadership-badges">
+            ${legislator.leadership_roles.map(role =>
+                `<span class="leadership-badge">${role}</span>`
+            ).join("")}
+           </div>`
+        : ""}
+
+    <p>${legislator.party || "Party unknown"}</p>
+    <p>${legislator.chamber} · District ${legislator.district ?? "N/A"}</p>
+
+    <p class="member-status">
+        ${legislator.serving_in_session ? "Currently Serving" : "Former Member"}
+    </p>
+
+    <a class="profile-button" href="legislator.html?id=${encodeURIComponent(legislator.id)}&session=${encodeURIComponent(legislator.session)}">View Profile</a>
+`;
         grid.appendChild(card);
     });
 }
