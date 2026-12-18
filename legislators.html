@@ -442,7 +442,9 @@ const allLegislators = datasets.flatMap(data =>
         first_elected:
             electionHistory[person.id]?.first_elected ?? null,
         service_began:
-            electionHistory[person.id]?.service_began ?? null
+            electionHistory[person.id]?.service_began ?? null,
+        leadership_roles:
+    leadership[(person.chamber || "").toLowerCase()]?.[person.id] ?? []
     }))
 );
         const sessionFilter = document.getElementById("sessionFilter");
