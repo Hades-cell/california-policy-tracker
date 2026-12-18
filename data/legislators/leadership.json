@@ -16,5 +16,15 @@
       "Republican Leader"
     ]
   },
-  "senate": {}
+"senate": {
+  "SD21-lim-n": [
+    "President pro Tempore"
+  ],
+  "SD08-ashby": [
+    "Majority Floor Leader"
+  ],
+  "SD06-niello": [
+    "Minority Leader"
+  ]
+}
 }
