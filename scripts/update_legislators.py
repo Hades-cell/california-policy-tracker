@@ -56,7 +56,8 @@ def main():
                     else int(row["district"])
                 ),
                 "session": SESSION,
-                "serving_in_session": bool(row["serving"])
+"serving_in_session": bool(row["serving"]),
+"first_elected": None
             }
 
             legislators.append(person)
