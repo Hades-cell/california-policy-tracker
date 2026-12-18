@@ -332,9 +332,10 @@ const history = electionHistory[person?.id] || {};
         document.getElementById("district").textContent =
     person.district ?? "Not available";
         document.getElementById("firstElected").textContent =
-    person.first_elected ?? "Not yet verified";
-        document.getElementById("serviceBegan").textContent =
-    person.service_began ?? "Not yet verified";
+    history.first_elected ?? "Not yet verified";
+
+document.getElementById("serviceBegan").textContent =
+    history.service_began ?? "Not yet verified";
 
         document.getElementById("currentSession").textContent =
             session.replace("-", "–");
