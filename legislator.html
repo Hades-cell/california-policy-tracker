@@ -319,6 +319,8 @@ async function loadLegislatorProfile() {
             person.party || "Unknown";
         document.getElementById("chamber").textContent =
             person.chamber || "Unknown";
+        document.getElementById("district").textContent =
+    person.district ?? "Not available";
         document.getElementById("firstElected").textContent =
     person.first_elected ?? "Not yet verified";
 
