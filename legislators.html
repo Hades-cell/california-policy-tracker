@@ -473,7 +473,10 @@ filtered.sort((a, b) => {
     }
 
     if (sortBy === "firstElected") {
-        return Number(a.first_elected || 0) - Number(b.first_elected || 0);
+    const yearA = a.first_elected ?? Infinity;
+    const yearB = b.first_elected ?? Infinity;
+
+    return yearA - yearB;
     }
 
     return a.name.localeCompare(b.name);
