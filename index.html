@@ -184,6 +184,42 @@ margin: 0 0 22px;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
 }
+    /* GOVERNMENT STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: #202020;
+    border: 1px solid #333333;
+    border-top: 4px solid #2DBE65;
+    border-radius: 12px;
+    padding: 22px;
+    min-height: 145px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #2DBE65;
+}
+
+.stat-label {
+    color: #AAAAAA;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stat-number {
+    color: #FFFFFF;
+    font-family: 'Oswald', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+}
 
 .card {
   background: #202020;
@@ -411,41 +447,46 @@ button:focus-visible {
 </section>
 
 <main class="container">
-  <h2>Explore Government Activity</h2>
 
-  <div class="cards">
-    <section class="card" id="bills">
-      <h3>Legislation Tracker</h3>
-      <p>Explore California Assembly and Senate bills,
-      their progress, authors, votes, and official documents.</p>
-      <a href="https://leginfo.legislature.ca.gov/">
-        Official Legislative Database →
-      </a>
-    </section>
+    <h2>California Government at a Glance</h2>
 
-    <section class="card" id="orders">
-      <h3>Executive Orders</h3>
-      <p>Monitor executive orders issued by California's Governor
-      and explore their official documents.</p>
-      <a href="https://www.gov.ca.gov/category/executive-orders/">
-        Official Executive Orders →
-      </a>
-    </section>
+    <div class="stats-grid">
 
-    <section class="card" id="about">
-      <h3>About This Project</h3>
-      <p>California Policy Tracker is an independent,
-      nonpartisan civic information project.</p>
-      <p>Our goal is to make government information easier
-      for everyone to understand.</p>
-    </section>
-  </div>
+        <div class="stat-card">
+            <div class="stat-label">Bills Tracked</div>
+            <div class="stat-number" id="statTracked">—</div>
+        </div>
 
-  <div class="notice">
-    <strong>Data transparency</strong>
-    <p>This website is under development. Always consult
-    official government sources for the latest information.</p>
-  </div>
+        <div class="stat-card">
+            <div class="stat-label">Bills Pending</div>
+            <div class="stat-number" id="statPending">—</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Bills Signed</div>
+            <div class="stat-number" id="statSigned">—</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Bills Vetoed</div>
+            <div class="stat-number" id="statVetoed">—</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Executive Orders</div>
+            <div class="stat-number" id="statOrders">—</div>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        <strong>Data transparency</strong>
+        <p>
+            This website is under development. Always consult
+            official government sources for the latest information.
+        </p>
+    </div>
+
 </main>
 
 <footer>
