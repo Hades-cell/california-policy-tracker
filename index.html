@@ -160,23 +160,16 @@ flex-direction: column;
 }
 
 .card a {
-  color: #D9272E;
-  font-weight: bold;
-  text-decoration: none;
+    color: #D9272E;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 18px;
 }
 
 .card a:hover {
-  color: #2DBE65;
-}
-.card a {
-  display: inline-block;
-  margin-top: auto;
-  padding-top: 18px;
-}
-.card:hover {
-  transform: translateY(-4px);
-  border-color: #2DBE65;
-  box-shadow: 0 8px 24px rgba(45, 190, 101, 0.12);
+    color: #2DBE65;
 }
 
 .notice {
@@ -247,42 +240,6 @@ footer a:hover {
   justify-content: center;
 }
 
-@media (max-width: 600px) {
-  .site-logo {
-    width: 70px;
-    height: 70px;
-  }
-
-  .brand-container {
-    gap: 10px;
-  }
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    padding: 14px 5%;
-}
-
-nav a {
-    font-size: 14px;
-}
-
-.cards {
-    grid-template-columns: 1fr;
-    gap: 15px;
-}
-
-.card {
-    min-height: 200px;
-}
-
-.hero h1 {
-    font-size: 30px;
-    line-height: 1.2;
-}
-}
-    
-
 /* MOBILE RESPONSIVE DESIGN */
 @media (max-width: 600px) {
   body {
@@ -321,6 +278,10 @@ nav a {
     padding: 20px 12px;
     font-size: 13px;
   }
+  .brand {
+    font-size: 20px;
+    line-height: 1.2;
+  }
 } 
     h1, h2, h3, h4, h5, h6,
 nav a,
@@ -328,7 +289,21 @@ nav button,
 .brand {
     font-family: 'Oswald', sans-serif;
 }
+    nav a:focus-visible::after {
+    width: 100%;
+    }
     
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #2DBE65;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+::selection {
+    background: #2DBE65;
+    color: #050505;
+}   
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -417,21 +392,6 @@ if ("serviceWorker" in navigator) {
                 console.error("Service worker registration failed:", error);
             });
     });
-}
-  a:focus-visible,
-button:focus-visible {
-    outline: 3px solid #2DBE65;
-    outline-offset: 4px;
-    border-radius: 4px;
-}
-
-a {
-    transition: color 0.2s ease;
-}
-
-::selection {
-    background: #2DBE65;
-    color: #050505;
 }
 </script>
 </body>
