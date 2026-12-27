@@ -46,11 +46,11 @@ header {
 
 nav {
   background: #111111;
-  padding: 15px 7%;
+  padding: 16px 7%;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 28px;
   border-bottom: 1px solid #333333;
 }
 
@@ -64,6 +64,25 @@ nav a {
 
 nav a:hover {
   color: #2DBE65;
+}
+    nav a {
+  position: relative;
+  padding-bottom: 5px;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #D9272E;
+  transition: width 0.2s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
 }
 
 .hero {
