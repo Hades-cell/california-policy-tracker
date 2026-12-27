@@ -8,6 +8,6 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F3F1EB",
-  "theme_color": "#202A35"
+  "background_color": "#050505",
+"theme_color": "#050505"
 }
