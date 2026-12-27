@@ -368,25 +368,6 @@ nav button,
   An independent, nonpartisan civic information project.<br>
   Not affiliated with the State of California.
 </footer>
-
-<script>
-const savedTheme = localStorage.getItem("cpt-theme");
-
-if (savedTheme === "dark") {
-  document.body.classList.add("dark-mode");
-  themeToggle.textContent = "Light Mode";
-}
-
-themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("dark-mode");
-
-  const isDark = document.body.classList.contains("dark-mode");
-
-  themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
-
-  localStorage.setItem("cpt-theme", isDark ? "dark" : "light");
-});
-</script>
   
 <script>
 if ("serviceWorker" in navigator) {
