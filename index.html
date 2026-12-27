@@ -418,6 +418,21 @@ if ("serviceWorker" in navigator) {
             });
     });
 }
+  a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #2DBE65;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+a {
+    transition: color 0.2s ease;
+}
+
+::selection {
+    background: #2DBE65;
+    color: #050505;
+}
 </script>
 </body>
 </html>
