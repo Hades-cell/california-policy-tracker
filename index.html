@@ -204,15 +204,25 @@ max-width: 100%;
 }
 
 footer {
-  background: #050505;
-  border-top: 4px solid #2DBE65;
-  color: #FFFFFF;
-  padding: 30px 7%;
-  margin-top: 35px;
-  font-size: 14px;
-  line-height: 1.7;
+    background: #000000;
+    color: #AAAAAA;
+    border-top: 4px solid #2DBE65;
+    padding: 35px 7%;
+    margin-top: 45px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+}
+    
+footer a {
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
+footer a:hover {
+    color: #2DBE65;
+}
 @media(max-width: 480px) {
   .hero h1 { font-size: 28px; }
   nav { gap: 13px; }
