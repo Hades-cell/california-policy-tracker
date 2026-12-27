@@ -1,0 +1,13 @@
+
+{
+  "id": "./",
+  "name": "California Policy Tracker",
+  "short_name": "CA Policy Tracker",
+  "description": "Transparency. Accountability. Understanding.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3F1EB",
+  "theme_color": "#202A35"
+}
