@@ -117,6 +117,59 @@ overflow: hidden;
   font-size: 17px;
 }
 
+  .hero-search {
+   max-width: 650px;
+  margin-top: 28px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #202020;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 5px 8px 5px 16px;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #FFFFFF;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    padding: 12px 0;
+}
+
+.search-box input::placeholder {
+    color: #AAAAAA;
+}
+
+.search-box button {
+    background: #D9272E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #B51F25;
+}
+
+.search-description {
+    color: #AAAAAA;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+    
 .container { padding: 30px 7%; }
 
 .container h2 {
@@ -329,12 +382,32 @@ button:focus-visible {
 </nav>
 
 <section class="hero">
-  <h1>Understand California Government.</h1>
-  <p>
-    Follow California legislation, monitor executive orders,
-    and understand the government decisions shaping our state.
-    Public information. Nonpartisan reporting. Greater transparency.
-  </p>
+    <h1>Your Guide to California Government.</h1>
+
+    <p>
+        Follow California legislation, monitor executive orders,
+        and understand the government decisions shaping our state.
+        Public information. Nonpartisan reporting. Greater transparency.
+    </p>
+
+    <div class="hero-search">
+        <div class="search-box">
+            <input
+                type="search"
+                id="globalSearch"
+                placeholder="Search bills, representatives, executive orders..."
+                aria-label="Search California Policy Tracker"
+            >
+
+            <button type="button">
+                Search
+            </button>
+        </div>
+
+        <div class="search-description">
+            Search across California Policy Tracker.
+        </div>
+    </div>
 </section>
 
 <main class="container">
