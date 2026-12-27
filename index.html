@@ -487,6 +487,48 @@ button:focus-visible {
     border-top: 1px solid #444444;
     padding-top: 14px;
 }
+/* HOMEPAGE GRAPHICS */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-california {
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 130px;
+    max-height: 190px;
+    object-fit: contain;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.capitol-section {
+    margin-top: 40px;
+}
+
+.capitol-graphic {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    max-height: 220px;
+    object-fit: contain;
+    margin: 20px auto 0;
+}
+
+@media (max-width: 600px) {
+    .hero-california {
+        width: 75px;
+        right: 5%;
+        opacity: 0.12;
+    }
+
+    .capitol-graphic {
+        max-width: 100%;
+    }
+}
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -512,6 +554,12 @@ button:focus-visible {
 </nav>
 
 <section class="hero">
+  <img
+    src="images/california-outline.png"
+    alt=""
+    class="hero-california"
+    aria-hidden="true"
+>
     <h1>Your Guide to California Government.</h1>
 
     <p>
@@ -672,6 +720,14 @@ button:focus-visible {
         </div>
 
     </div>
+  </section>
+  <section class="capitol-section">
+    <h2>Inside California Government</h2>
+    <img
+        src="images/california-capitol.png"
+        alt="Illustration of the California State Capitol"
+        class="capitol-graphic"
+    >
   </section>
     <div class="notice">
         <strong>Data transparency</strong>
