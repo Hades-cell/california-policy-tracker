@@ -498,10 +498,10 @@ button:focus-visible {
     right: 7%;
     top: 50%;
     transform: translateY(-50%);
-    width: 130px;
-    max-height: 190px;
+    width: 150px;
+    max-height: 210px;
     object-fit: contain;
-    opacity: 0.8;
+    opacity: 0.25;
     pointer-events: none;
 }
 
@@ -520,9 +520,19 @@ button:focus-visible {
 
 @media (max-width: 600px) {
     .hero-california {
-        width: 75px;
-        right: 5%;
-        opacity: 0.65;
+        width: 65px;
+        height: auto;
+        right: 20px;
+        top: 20px;
+        transform: none;
+        opacity: 0.25;
+    }
+
+    .hero h1,
+    .hero p,
+    .hero-search {
+        position: relative;
+        z-index: 1;
     }
 
     .capitol-graphic {
