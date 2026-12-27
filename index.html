@@ -83,15 +83,40 @@ nav a:hover {
 }
 
 .card {
-  background: white;
-  border: 1px solid #DDDCD5;
-  border-top: 4px solid #245B3A;
-  border-radius: 9px;
-  padding: 22px;
+  background: #202020;
+  border: 1px solid #333333;
+  border-top: 4px solid #2DBE65;
+  border-radius: 12px;
+  padding: 24px;
+  color: #FFFFFF;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.card h3 { color: #245B3A; }
-.card a { color: #B83A3A; font-weight: bold; }
+.card h3 {
+  color: #FFFFFF;
+  font-family: 'Oswald', sans-serif;
+  font-size: 22px;
+}
+
+.card p {
+  color: #AAAAAA;
+  line-height: 1.6;
+}
+
+.card a {
+  color: #D9272E;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.card a:hover {
+  color: #2DBE65;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #2DBE65;
+}
 
 .notice {
   background: white;
